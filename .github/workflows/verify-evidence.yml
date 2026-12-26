@@ -1,0 +1,23 @@
+name: Verify saved proof records
+on:
+  push:
+    branches: ['verification/mobile-kernel']
+    paths:
+      - '.github/workflows/verify-evidence.yml'
+      - 'records/kernel/**'
+      - 'verify.py'
+      - 'SHA256SUMS'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  records:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the Git index, inputs, proof receipts and physics audit
+        run: python3 -B verify.py --staged

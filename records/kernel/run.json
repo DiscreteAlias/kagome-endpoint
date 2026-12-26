@@ -1,0 +1,8 @@
+{
+  "physics_audit_zip_sha256": "86a862bd2d93de55a495c6dfa4ef00f02981f62254fda3ec4a8c24b4f909efd4",
+  "plan_sha256": "ea44f259e999651b3b750a9a6b141984ce50b27d1b3bd427735b8c02a4852bae",
+  "proof_ledger_zip_sha256": "c1b7e71bc802f8d455d83bcea263bfe93e01a2b455f70f54976cfaa0b68bcbff",
+  "revision": "4504f98f5481a8813adcb7b97b445cf160508222",
+  "run": "51999730461",
+  "toolchain": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+}

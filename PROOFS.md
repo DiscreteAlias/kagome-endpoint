@@ -2,9 +2,9 @@
 
 [Overview](README.md) · Lean 4.24.0 · Verification records from 26 December 2026
 
-**Verification status.** This document describes the mathematical development and the intended final declarations. [KERNEL.md](KERNEL.md) records the complete finite triangle proof and the outstanding mobile and downstream work. Release v0.1.0 used compiler evaluation for its two numerical specializations.
+**Verification status.** Lean 4.24.0 checked both numerical certificates, all 58 endpoint modules and both physical specializations in [the parallel build](https://github.com/DiscreteAlias/kagome-endpoint/actions/runs/51999730461). The [final import](records/kernel/FinalCheck.log) and [physics audit](records/kernel/full-physics.log) report only standard Lean axioms.
 
-`Tile.realize` constructs the spin state for any closed coefficient sheet. `eventual_split` proves the cell decomposition and return to a target torus for fixed positive excess. Both arguments use only standard Lean axioms. The two numerical applications each use two compiler-assisted certificate checks.
+`Tile.realize` constructs the spin state from `ExactColumns`. `eventual_split` proves the cell decomposition and return to a target torus for fixed positive excess. The physical upper bounds require no unproved realization or numerical hypothesis.
 
 ## Main results
 
@@ -39,10 +39,10 @@ In `physics/WitnessAudit.lean`, `Tile.chart_box` contains the centres in a half-
 
 1. **Support and sector.** `RingGeometry*` identifies the ring sides and bridge sites in the physical spin lattice. `TileMasks` and `TileWave` identify down-spin configurations with ring masks and occupied bridges. `TilePacket` takes the union of touched rings and bridge endpoints over all rows and all $k^2$ anchors. For each translated word, the state is a tensor product of the ring modes including the unchanged crystal factors and the prescribed bridge occupations. Summing these vectors with the signed row coefficients gives `Tile.physical` in the exact sector $|C|+1$.
 2. **Matrix elements.** `RingGeometryCost` reindexes the physical triangles. `TileLocal*`, `TileAction`, `TileBilinear*` and `TileVectorBlocks` prove the three-spin identities and the spectator factors. `TileLabels*`, `TileSum*`, `TileDiag*` and `TileJoin` sum over the translated words. Both hopping directions contribute, including at zero displacement.
-3. **Normalization.** `TileExpand`, `TileNorm` and `TileEnergy` expand the same finite spin wave in both quadratic forms. With $s=6^{|C|}/6^6$ and unnormalized state $\psi$, the squared norm is $s k^2 D$ and twice the unnormalized cost is $s(B_h(k)+\Delta B_p(k))$. Here $B_h,B_p$ sum the integer matrix elements over **all** ordered pairs of anchors. The common factor cancels. A closed sheet, $D>0$ and $k>0$ give an actual normalized patch.
+3. **Normalization.** `TileExpand`, `TileNorm` and `TileEnergy` expand the same finite spin wave in both quadratic forms. With $s=6^{|C|}/6^6$ and unnormalized state $\psi$, the squared norm is $s k^2 D$ and twice the unnormalized cost is $s(B_h(k)+\Delta B_p(k))$. Here $B_h,B_p$ sum the integer matrix elements over **all** ordered pairs of anchors. The common factor cancels. An `ExactColumns` certificate, $D>0$ and $k>0$ give an actual normalized patch.
 4. **Specialization.** `Realize.lean` constructs `RowRealization` from `FromRows.lean` and proves `Tile.from_sheet`. `physics/TriangleProof.lean` imports only the triangle evaluations. `physics/MobileProof.lean` imports only the mobile evaluations. Each file provides a state for arbitrary $k$, a physical trial for positive $k$ and an upper bound without a realization hypothesis. The finite sums define the state symbolically, so the check never needs to allocate an exponential spin vector.
 
-The conditional interfaces are reusable lemmas. The comment in `FromRows.lean` describes the obligation at that stage of the proof. The construction in [Realize.lean](physics/Kagome/Endpoint/Realize.lean) discharges it for every closed sheet. In particular, the stronger `PeriodicRealization` in `Periodic.lean` asks to attain the limiting quotient itself on a fixed torus. The finite packet bounds use the corresponding square-packet quotient with its boundary correction.
+The conditional interfaces are reusable lemmas. The comment in `FromRows.lean` describes the obligation at that stage of the proof. The construction in [Realize.lean](physics/Kagome/Endpoint/Realize.lean) discharges it for every sheet with an `ExactColumns` certificate. In particular, the stronger `PeriodicRealization` in `Periodic.lean` asks to attain the limiting quotient itself on a fixed torus. The finite packet bounds use the corresponding square-packet quotient with its boundary correction.
 
 ## Two-sided convergence
 
@@ -100,9 +100,9 @@ The table gives $U(\Delta)=(H_0+\Delta P)/(2D)$. The isotropic fractions are str
 | Embedded data | `Packed.triangle_valid`, `Packed.mobile_valid`, `Replay.decode_norm` | Signed amplitudes, labels, at most five changed rings, exact excess, counts and weighted norms. Every 125-bit row retains all eight slots. |
 | Two diagonal columns | `triangle_columns`, `mobile_columns`, `small_agreement`, `large_agreement` | Exact integer sums on every row by kernel reduction. The diagonal entries are supported at the origin. |
 | Local matrix | `Local.triangle_operator`, `Local.makeTables_triangle`, `Local.omitted_blocks`, `Local.closed_normalization` | Occupation matrix, charge selection, nonzero bras without duplication, crystal cancellations and spectator weights. |
-| Row properties | `Replay.RowFacts`, `ExactColumns.lookup`, `Packed.triangle_unique` | Check canonical order, signed coefficient bounds, mass and distinct words. A successful lookup corresponds to a translated bra. |
+| Row properties | `Replay.RowFacts`, `ExactColumns.lookup`, `Packed.triangle_unique`, `Packed.mobile_unique` | Check canonical order, signed coefficient bounds, mass and distinct words. A successful lookup corresponds to a translated bra. |
 | Second computation | `Exterior.bilinear`, `Exterior.compute_get`, `Exterior.sound`, `Local.exterior_blocks` | Fix the active factors and sum over every ordered pair with equal translated spectators. Grouping by the full spectator word gives exactly that double sum. Both hop orientations count even at zero displacement. |
-| Combined certificate | `Evaluated.triangle_closed`, `Evaluated.mobile_closed`, `ExactColumns.outside` | Target all five columns at every displacement and zero outside the listed support. |
+| Combined certificate | `Evaluated.triangle_closed`, `Evaluated.mobile_closed`, `ExactColumns.outside` | Recover all five columns at every displacement and zero outside the listed support. |
 | Three new columns | `Evaluated.triangle_blocks`, `Evaluated.mobile_blocks`, `Evaluated.triangle_three`, `Evaluated.mobile_three` | Each of the three entries is a sum of local three-spin blocks. The three sums over support equal the integers above. |
 | All square packets | `ExactColumns.packet`, `Evaluated.mobile_pair_polynomial`, `Witness.mobile_threshold` | Sum over every pair of square anchors, with the multiplicity clipped at zero. The first mobile square below $51/400$ is side 28,208. |
 
@@ -116,11 +116,13 @@ The denominator is $2Dk^2$. The threshold theorem also treats $k=1,2$. The thres
 
 ## What the axiom audit means
 
-The four compiler calls have been removed from the development source. `RowFacts` and `ExactColumns` expose the mathematical conclusions used by the physical construction. `Closed` retains its original, stronger program trace. The concrete direct-program equality is covered by an executable regression. Each original exterior checker equality follows from the displacement formula and distinct positions.
+The four `native_decide` calls in v0.1.0 have been removed. `RowFacts` and `ExactColumns` expose the mathematical conclusions used by the physical construction. `Closed` retains its original, stronger program trace. The concrete direct-program equality is covered by an executable regression. Each original exterior checker equality follows from the displacement formula and distinct positions.
 
-The short audit checks the retained triangle and component evidence. It can run without Lean. A full fresh audit requires successful Lean replay of both complete inputs, their dependent physical theorems and all generic proofs. See [the trust boundary](KERNEL.md#change-in-the-proof-interface) for a detailed account of the remaining work.
+Run `python3 -B verify.py` to inspect the [retained evidence](records/kernel/README.md) offline. It checks the saved logs against the module receipts and compares the 118 physical declarations with v0.1.0. Exactly 20 declarations lost both compiler dependencies. See [the proof interface](KERNEL.md#change-in-the-proof-interface) for the distinction between mathematical columns and program traces.
 
 ## Reproduce
+
+The [parallel verification instructions](KERNEL.md#parallel-verification) reproduce the build used for the saved reports. The following alternative checks each stage locally.
 
 Use x86-64 Linux, Git, Python 3.10 or later, Bash, gzip, diff, cmp and [Elan](https://lean-lang.org/install/manual/) with Lean and Lake 4.24.0. Run the blocks from the repository root in Bash. Start from a fresh checkout to force a cold project build. The first block runs the core proofs and both numerical evaluations.
 
@@ -178,4 +180,4 @@ The proposed displacement constants are generated from the saved command-line ou
 
 ## Verification records
 
-The files under `records/v3` were produced by the earlier v0.1.0 source. The component reports under `research/logs` and [the current status](KERNEL.md) refer to this development snapshot.
+[The complete audit](records/kernel/README.md) records the parallel run for this branch. Files under `records/v3` preserve the v0.1.0 run. Earlier pilot studies and independent checks remain in `research/logs`.

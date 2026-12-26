@@ -2,11 +2,11 @@
 
 **26 December 2026 · Lean 4.24.0 · verification branch**
 
-The 10,026-row triangle certificate passed. The concrete theorem [triangle_result](evaluations/PairsTriangle.lean) takes no computational hypothesis. Its proof covers the original rows, all five columns at seven listed displacements, and zero at every other displacement. The [fresh import report](research/logs/TriangleAudit.log) lists only `propext`, `Classical.choice` and `Quot.sound`.
-
-The 600,000-row mobile input has a full independent numerical replay and a partial Lean replay. Neither the complete `mobile_result` nor the downstream physics rebuild is certified by this snapshot. The [public release](https://github.com/DiscreteAlias/kagome-endpoint/releases/tag/v0.1.0) and its historical logs under `records` are unchanged.
+[All 45 jobs](https://github.com/DiscreteAlias/kagome-endpoint/actions/runs/51999730461) passed for both witnesses and the physical theorems. The [audit archive](records/kernel/README.md) contains the joined certificate logs, all 3,477 module receipts and the physics rebuild. A [fresh Lean import](records/kernel/FinalCheck.log) reports only `propext`, `Classical.choice` and `Quot.sound` for the two concrete results. The [v0.1.0 release](https://github.com/DiscreteAlias/kagome-endpoint/releases/tag/v0.1.0) remains unchanged.
 
 ## Triangle proof
+
+The [triangle certificate](evaluations/PairsTriangle.lean) covers all 10,026 rows, five columns at seven listed displacements and zero at every other displacement.
 
 | Lean declaration | What the kernel checked |
 | --- | --- |
@@ -22,24 +22,36 @@ The 600,000-row mobile input has a full independent numerical replay and a parti
 
 The [batch ledger](research/logs/TriangleBatches.csv) gives the exact source digest of each of the 40 alignment and 53 contraction modules. These two sets of modules count the same event stream at different stages. The [decoder log](research/logs/TriangleDecoderBatches.log), [contraction log](research/logs/TriangleContractionBatches.log) and [final theorem log](research/logs/PairsTriangle.log) record the successful checks. The contraction log combines the successful workers in completion order. The proof used incremental Lean builds, followed by a separate Lean import of the final theorem. The archive contains source and evidence. It omits compiled objects.
 
-## Mobile proof status
+## Mobile proof
+
+[`Evaluated.mobile_result`](evaluations/PairsMobile.lean) proves the displacement formula, `Exterior.check Packed.mobile Shifts.mobile = true` and `ExactColumns` for the original 600,000 rows. It takes no numerical hypothesis. The [joint evaluation](evaluations/Results.lean) supplies the ring kinetic, radial hopping and radial density sums, the packet polynomial and the strict crossing between sides 28,207 and 28,208.
+
+| Lean declaration | What the kernel checked |
+| --- | --- |
+| `Evaluated.mobile_rows` | The original local matrices, valid canonical rows and distinct words |
+| `Fast.mobileEventsAligned` | 1,200 proof batches covering all 60 original blocks |
+| `Fast.mobileEventsSorted` | A permutation of the complete event stream after padding and routing |
+| `Fast.mobile_grouped` | All 979 contraction batches, their joins and the final ordered-pair sum |
+| `Evaluated.mobile_exact` | Five columns at all 13 listed displacements and zero everywhere else |
+| `Evaluated.mobile_quotient` | The exact fraction $36264323207558/284487583090485<51/400$ with positive denominator |
+| `Witness.mobile_threshold` | For every positive square side $k$, the price is strictly below $51/400$ exactly when $k\ge28{,}208$ |
+| `Witness.mobile_cutoff` | The finite-size bound for every compatible side $L\ge84{,}645$ |
+
+The [physical specialization](physics/MobileProof.lean) uses the same realized spin state in the norm and energy identities. The [combined audit](physics/WitnessAudit.lean) covers both witnesses and the finite-size estimates. The [physics log](records/kernel/full-physics.log) also includes `fixed_excess_limit` and `fixed_excess_rate`, which require $m>0$ and $\Delta>-1/2$ and are independent of the numerical witnesses.
+
+### Independent numerical checks
 
 The [independent routing check](research/logs/MobileRouteIndependent.log) recovered the 600,000 rows and tested 192 switch networks across all 4,194,304 lanes. The result contains 4,009,738 nonzero events and 184,566 padding lanes. A [separate check](research/logs/MobileKeyIndependent.log) tested all 1,048,576 lanes used for the uniqueness proof.
 
-The [independent contraction](research/logs/MobileContractionIndependent.log) matched each of 15,663 proposed subtotals, every one of 15,662 joins, 1,730,612 groups and 36,172,124 ordered pairs. The guard digit for omitted displacements is zero. The [partition audit](research/logs/MobileParts.log) checked that all 1,109 grouped modules reproduce the literals, statements and joins from the original proposal. These Python checks can detect errors in the numerical proposals. They cannot discharge Lean hypotheses.
+The [independent contraction](research/logs/MobileContractionIndependent.log) matched each of 15,663 proposed subtotals, every one of 15,662 joins, 1,730,612 groups and 36,172,124 ordered pairs. The guard digit for omitted displacements is zero. The earlier [partition audit](research/logs/MobileParts.log) checked that all 1,109 grouped modules reproduce the literals, statements and joins from the original proposal. These Python checks can detect errors in the numerical proposals. They cannot discharge Lean hypotheses.
 
-Lean checked the [first 512 original rows and 1,520 events](research/logs/MobilePrefix.log), [first key routing row](research/logs/MobileKeyPilot.log), [first grouped contraction](research/logs/MixedPilots.log), and the [proposed total against the table](research/logs/CheckMobileTable.log). The [assembly tests](research/logs/MobileAssemblyConditional.log) quantify the local permutation checks explicitly. Completing them requires the remaining individual reductions.
-
-The [combined mobile batch audit](research/logs/MobileBatchAudit.log) extends the original-row check to 2,048 rows and 6,693 events. It imports four production source modules, the first 16,384-lane key row, the first 65,536-lane event routing row and the first 16-segment contraction join over 4,099 sorted events. The aligned prefix and the sorted prefix are independent checks. They are different subsets of the input.
-
-The numerical target is $36264323207558/284487583090485<51/400$. The [finite quotient lemma](evaluations/FiniteQuotient.lean) and [packet threshold lemma](evaluations/PacketBounds.lean) are checked implications for the mobile input. The latter applies for $n\ge3$ and gives the cutoff 28,208. Both rely on the exact columns.
-
+The [prefix check](research/logs/MobilePrefix.log), [conditional assembly tests](research/logs/MobileAssemblyConditional.log) and [combined batch audit](research/logs/MobileBatchAudit.log) record earlier stages. The [final report](records/kernel/FinalCheck.log) covers the complete proofs.
 
 ## Change in the proof interface
 
 The original `Closed` statement includes the transition program's execution trace. It remains available with the original generic constructor. The new `ExactColumns` states the input facts, displacement uniqueness and all five mathematical columns, including the zero extension. `Closed.exactColumns` shows that the original statement supplies this evidence. All physical upper bounds retain the same numeric targets and quantifiers.
 
-The public code used four `native_decide` calls. The development Lean sources contain none. The two Rows modules now establish `Replay.RowFacts` directly. The old concrete `Replay.output` trace equalities remain outside this proof. The direct transition computation is preserved in the executable regression tests. The two Pairs modules still target exactly `Exterior.check = true`, via `Exterior.Formula.check_true`. That converse requires distinct displacement positions.
+Release v0.1.0 used four `native_decide` calls. The Lean sources on this branch contain none. The two Rows modules now establish `Replay.RowFacts` directly. The old concrete `Replay.output` trace equalities remain outside this proof. The direct transition computation is preserved in the executable regression tests. The two Pairs modules still target exactly `Exterior.check = true`, via `Exterior.Formula.check_true`. That converse requires distinct displacement positions.
 
 ## How the replacement works
 
@@ -53,7 +65,7 @@ The [vector calculation](research/vector.md) uses a kernel-verified matrix looku
 
 ## Reproduction
 
-Use the pinned Lean 4.24.0 toolchain, Python 3.10 or newer and Bash on x86-64 Linux. Run from the directory containing this file. The first command checks the archive and recorded evidence offline. The second asks Lean to build the small witness and reimport its conclusions.
+Use the pinned Lean 4.24.0 toolchain, Python 3.10 or newer and Bash on x86-64 Linux. For the method used in the published audit logs, see [parallel verification](#parallel-verification). Run from the directory containing this file. The first command checks the archive and recorded evidence offline. The second asks Lean to build the small witness and reimport its conclusions. The no-argument mode of `tools/audit.py` refers only to early component reports. Use `verify.py` for the saved full run.
 
 ```bash
 python3 -B verify.py
@@ -102,7 +114,7 @@ For both certificates together, use `bash tools/evaluate.sh all`. The [full repr
 
 ## Parallel verification
 
-The verification branch generates the large input and routing proposals from the tracked inputs. To reproduce a full parallel build on one machine, start at a clean checkout with Lean 4.24.0, Python 3.10 or later, Bash, GNU tar and zstd. Set KERNEL_JOBS to adjust memory usage. Each wave can also run on separate hosts as in the workflow. The script records the exact source and object checksums and the toolchain, commit and run IDs. It verifies prerequisite receipts and performs a fresh Lean import before the final audit. The packed permutation method checks every layer against the original source and destination with the Lean kernel.
+The [parallel workflow](.github/workflows/kernel.yml) generates the large input and routing proposals from the tracked inputs. To reproduce a full parallel build on one machine, start at a clean checkout with Lean 4.24.0, Python 3.10 or later, Bash, GNU tar and zstd. Set `KERNEL_JOBS` to adjust memory usage. Each wave can also run on separate hosts as in the workflow. The script records the exact source and object checksums and the toolchain, commit and run IDs. It verifies prerequisite receipts and performs a fresh Lean import before the final audit. The [recorded run](records/kernel/README.md) used 20 workers for the first wave and 20 for the second wave. The packed permutation method checks every layer against the original source and destination with the Lean kernel.
 
 ```bash
 set -euo pipefail

@@ -1,12 +1,10 @@
 # Kagome plateau width and fixed-excess convergence
 
-**Kernel verification update, 26 December 2026.** The [10,026-row triangle certificate](evaluations/PairsTriangle.lean) passed Lean 4.24.0 with the three standard axioms. The 600,000-row mobile certificate passed independent numerical checks. Its full Lean replay and the rebuilt physics audit remain open. See [the scope and reproduction guide](KERNEL.md) and [the final triangle report](research/logs/TriangleAudit.log). This verification branch leaves [v0.1.0](https://github.com/DiscreteAlias/kagome-endpoint/releases/tag/v0.1.0) unchanged.
-
-The [parallel check](.github/workflows/kernel.yml) uses [the Lean proof driver](tools/parallel.py) and a fresh final import. Each of the 20 jobs in the first wave checks three entire mobile input blocks. The second wave handles grouped sums and the remaining permutations. A separate job builds the upstream dependencies for the physical estimates. See [Actions](https://github.com/DiscreteAlias/kagome-endpoint/actions/workflows/kernel.yml) for the current state of this run.
+**Verified on 26 December 2026.** Lean 4.24.0 checked the [10,026-row triangle certificate](evaluations/PairsTriangle.lean), the [600,000-row mobile certificate](evaluations/PairsMobile.lean) and the [downstream physics](records/kernel/full-physics.log). [All 45 jobs passed](https://github.com/DiscreteAlias/kagome-endpoint/actions/runs/51999730461) on the verification branch. The published [v0.1.0 release](https://github.com/DiscreteAlias/kagome-endpoint/releases/tag/v0.1.0) is unchanged.
 
 How much does it cost to add a fixed number of spin flips to the $7/9$ kagome crystal? This Lean 4.24.0 project constructs trial states for one additional flip and bounds how fast the fixed-excess energy approaches its infinite-plane limit.
 
-[Proof guide](PROOFS.md) · [Full verification](PROOFS.md#reproduce) · [Triangle audit](research/logs/TriangleAudit.log) · [Underlying model](https://github.com/DiscreteAlias/kagome-plateau/tree/134660152fe7447650a9f17acf45048b853a271c)
+[Proof guide](PROOFS.md) · [Full verification](PROOFS.md#reproduce) · [Audit records](records/kernel/README.md) · [Underlying model](https://github.com/DiscreteAlias/kagome-plateau/tree/134660152fe7447650a9f17acf45048b853a271c)
 
 ## Results
 
@@ -39,7 +37,7 @@ The argument handles entangled input states. The [coefficient](PROOFS.md#two-sid
 | How are signed rows turned into a physical spin state? | [Tile.realize](physics/Kagome/Endpoint/Realize.lean) and [Tile.energy_exact](physics/Kagome/Endpoint/TileEnergy.lean) |
 | Where are the two upper bounds proved? | [triangle_upper](physics/TriangleProof.lean) and [mobile_upper](physics/MobileProof.lean) |
 
-**Trust and review.** Each of the four data-dependent proof modules now uses kernel certificates. The checked components report only the standard Lean axioms. See [the evidence and the explicitly open steps](KERNEL.md).
+**Proof dependencies.** All four uses of `native_decide` have been removed. The [final certificate audit](records/kernel/FinalCheck.log) and [physics audit](records/kernel/full-physics.log) report only standard Lean axioms. The [proof interface](KERNEL.md#change-in-the-proof-interface) states the exact row and column properties used by the physical argument. The direct program's execution trace is tested separately.
 
 ## Check the repository
 
@@ -49,7 +47,7 @@ For a quick check with Python 3.10 or newer, run from the repository root
 python3 -B verify.py
 ```
 
-This checks the pinned files, saved component reports, input rows, exact quotients and cutoffs. The separate [replay instructions](PROOFS.md#reproduce) cover fresh Lean builds. A plain `lake build` builds the standalone core.
+This checks the pinned files, 3,477 module records, saved axiom reports, input rows, exact quotients and cutoffs. The separate [parallel replay instructions](KERNEL.md#parallel-verification) cover fresh Lean builds. A plain `lake build` builds the standalone core.
 
 ## Review
 

@@ -1,9 +1,11 @@
 """Offline check of the shipped inputs and records. Full Lean replay is in PROOFS.md."""
 from argparse import ArgumentParser
+import csv
 from fractions import Fraction
 import gzip
 from hashlib import sha256
 from itertools import zip_longest
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -124,13 +126,97 @@ def staged_files():
     print(f"Git index matches all {len(entries)} release files.")
 
 
+def kernel_records():
+    """Rebuild the Actions plan and match the module logs to its receipts."""
+    folder = ROOT / "records/kernel"
+    meta = json.loads((folder / "run.json").read_bytes())
+    plan = {k: meta[k] for k in ("revision", "run", "toolchain")}
+    modules = plan["modules"] = {}
+    logs, objects = {}, set()
+    pinned = {line[66:]: line[:64] for line in (ROOT / "SHA256SUMS").read_text().splitlines()}
+    for table in ("common", "rows-00-09", "rows-10-19", "pairs"):
+        with (folder / (table + ".csv")).open(newline="") as f:
+            for row in csv.DictReader(f):
+                name, src, digest = row["module"], row["source"], row["source_sha256"]
+                require(name not in modules, "duplicate receipt for " + name)
+                modules[name] = dict(src=src, hash=digest, deps=row["imports"].split(), owner=row["owner"])
+                if not src.startswith(".lake/parallel/generated/"):
+                    require(pinned.get(src) == digest, "source mismatch for " + name)
+                obj = row["olean_sha256"]
+                require(re.fullmatch(r"[0-9a-f]{64}", obj) and obj not in objects, "object digest for " + name)
+                objects.add(obj)
+                logs[name] = int(row["log_bytes"]), row["log_sha256"]
+    packed = json.dumps(plan, sort_keys=True, indent=1).encode()
+    require(len(modules) == 3477 and sha256(packed).hexdigest() == meta["plan_sha256"], "kernel plan")
+
+    def imports(root):
+        seen, todo = set(), [root]
+        while todo:
+            name = todo.pop()
+            if name not in seen:
+                seen.add(name)
+                todo.extend(modules[name]["deps"])
+        return seen
+
+    mobile = imports("evaluations.PairsMobile")
+    triangle = imports("evaluations.PairsTriangle")
+    require(mobile | triangle <= imports("evaluations.Results"), "missing certificate")
+    require(all(f"MobileSrc{i:02}Part{j}" in mobile for i in range(60) for j in range(20)),
+            "mobile source coverage")
+    require(all(f"MobileGroupedPart{i}" in mobile for i in range(979)), "mobile contractions")
+    require(all(f"TriangleSrc00Part{i}" in triangle for i in range(40)) and
+            all(f"TriangleGroupedPart{i}" in triangle for i in range(53)), "triangle coverage")
+
+    # The join inserts one newline after every log, including empty logs.
+    stream = (folder / "columns.log").read_bytes()
+    pos = 0
+    for name, (size, expected) in sorted(logs.items()):
+        end = pos + size
+        require(size >= 0 and sha256(stream[pos:end]).hexdigest() == expected
+                and stream[end:end+1] == b"\n", "log mismatch for " + name)
+        pos = end + 1
+    final = (folder / "FinalCheck.log").read_bytes()
+    require(stream[pos:] == final + b"\nBoth complete witness certificates and packet identities passed kernel replay.\n",
+            "final Lean import")
+    print(f"Matched {len(modules):,} module receipts and the final Lean import to run {meta['run']}.")
+
+
+def physics_records():
+    """Check the upstream inventory and compare printed dependencies with v0.1.0."""
+    folder = ROOT / "records/kernel"
+    expected = {p[66:-5].replace("/", ".") for p in (ROOT / "records/upstream-sources.sha256").read_text().splitlines()
+                if p.endswith(".lean")}
+    built = re.findall(r"^Checking upstream \d+/156 (\S+)$", (folder / "upstream.log").read_text(), re.M)
+    require(set(built) == expected and len(built) == len(expected) == 156, "upstream modules")
+
+    def dependencies(path):
+        found = re.findall(r"^'([^'\n]+)' (?:depends on axioms:\s*\[([^]]*)\]|does not depend on any axioms)",
+                           path.read_text(), re.M)
+        result = {name: set(axioms.replace(",", " ").split()) for name, axioms in found}
+        require(len(result) == len(found) == 118, "physics audit coverage")
+        return result
+
+    old = dependencies(ROOT / "records/v3/full-physics.log")
+    new = dependencies(folder / "full-physics.log")
+    compiler = {"Lean.trustCompiler", "Lean.ofReduceBool"}
+    require(new.keys() == old.keys(), "changed physics declaration set")
+    removed = [name for name in old if new[name] != old[name]]
+    require(len(removed) == 20 and all(old[n] - new[n] == compiler and new[n] <= old[n] for n in removed),
+            "unexpected change to physics dependencies")
+    print("Verified 156 upstream module names and 118 physics reports. Both compiler dependencies dropped from 20.")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--staged", action="store_true",
                         help="also compare the Git index with the release manifest")
     args = parser.parse_args()
-    for tool in ("check_files.py", "check_triangle_batches.py", "audit.py"):
+    for tool in ("check_files.py", "check_triangle_batches.py"):
         subprocess.run([sys.executable, "-B", "tools/" + tool], cwd=ROOT, check=True)
+    kernel_records()
+    physics_records()
+    reports = [ROOT / "records/kernel" / f for f in ("replay.log", "columns.log", "full-physics.log")]
+    subprocess.run([sys.executable, "-B", "tools/audit.py", *reports], cwd=ROOT, check=True)
     if args.staged:
         staged_files()
     witness("triangle", 10026, Fraction(444281162, 2700549781), Fraction(1, 6),
