@@ -30,6 +30,6 @@ cmp .lake/recomputed-vector.lean reflection/VectorData.lean
 
 ## Multiple anchors
 
-`MixedRows` and `Mixed` improve groups containing several anchors. Build them in that order after `VectorFinish`. Import `Mixed` and use `Linear.Mixed.checkedSegment` with the original arguments. `MixedPilotTriangle` and `MixedPilotMobile` provide examples.
+`MixedRows` and `Mixed` improve groups containing several anchors. Build them in that order after `VectorFinish`. Import `Mixed` and use `Linear.Mixed.checkedSegment` with the original arguments. The [pilot logs](logs/MixedPilots.log) record the two initial examples.
 
 The proof partitions incoming records by anchor. Every outgoing record is evaluated against every part, so cross-anchor contributions remain present. The projection reads a dynamic displacement digit. The omitted-displacement branch calls the previously verified scalar formula, which keeps the absolute-value guard. Up to eight distinct anchors get a separate projection, and all remaining records are evaluated by the scalar formula. Singleton groups use a direct check, with zero justified by all thirteen matrix diagonals at ring label one.

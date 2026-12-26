@@ -1,6 +1,6 @@
 # Kernel verification of the finite kagome certificates
 
-**26 December 2026 · Lean 4.24.0 · verification branch**
+**26 December 2026 · Lean 4.24.0 · v0.2.0**
 
 [All 45 jobs](https://github.com/DiscreteAlias/kagome-endpoint/actions/runs/51999730461) passed for both witnesses and the physical theorems. The [audit archive](records/kernel/README.md) contains the joined certificate logs, all 3,477 module receipts and the physics rebuild. A [fresh Lean import](records/kernel/FinalCheck.log) reports only `propext`, `Classical.choice` and `Quot.sound` for the two concrete results. The [v0.1.0 release](https://github.com/DiscreteAlias/kagome-endpoint/releases/tag/v0.1.0) remains unchanged.
 
@@ -65,7 +65,7 @@ The [vector calculation](research/vector.md) uses a kernel-verified matrix looku
 
 ## Reproduction
 
-Use the pinned Lean 4.24.0 toolchain, Python 3.10 or newer and Bash on x86-64 Linux. For the method used in the published audit logs, see [parallel verification](#parallel-verification). Run from the directory containing this file. The first command checks the archive and recorded evidence offline. The second asks Lean to build the small witness and reimport its conclusions. The no-argument mode of `tools/audit.py` refers only to early component reports. Use `verify.py` for the saved full run.
+Use the pinned Lean 4.24.0 toolchain, Python 3.10 or newer and Bash on x86-64 Linux. For the method used in the published audit logs, see [parallel verification](#parallel-verification). Run from the directory containing this file. The first command checks the archive and recorded evidence offline. The second asks Lean to build the small witness and reimport its conclusions. Run `python3 -B tools/audit.py` to inspect the saved complete axiom reports alone. The optional `--components` flag selects the earlier component reports.
 
 ```bash
 python3 -B verify.py
@@ -113,6 +113,8 @@ For both certificates together, use `bash tools/evaluate.sh all`. The [full repr
 - `bash tools/regression.sh` compares the two legacy executable calculations. No result from this script is imported into a proof.
 
 ## Parallel verification
+
+On `main` the lightweight [evidence check](.github/workflows/verify-evidence.yml) runs when the manifest or saved records change. The full kernel and standalone core builds can be started manually through Actions. Their automatic runs are limited to pushes on `verification/mobile-kernel`.
 
 The [parallel workflow](.github/workflows/kernel.yml) generates the large input and routing proposals from the tracked inputs. To reproduce a full parallel build on one machine, start at a clean checkout with Lean 4.24.0, Python 3.10 or later, Bash, GNU tar and zstd. Set `KERNEL_JOBS` to adjust memory usage. Each wave can also run on separate hosts as in the workflow. The script records the exact source and object checksums and the toolchain, commit and run IDs. It verifies prerequisite receipts and performs a fresh Lean import before the final audit. The [recorded run](records/kernel/README.md) used 20 workers for the first wave and 20 for the second wave. The packed permutation method checks every layer against the original source and destination with the Lean kernel.
 

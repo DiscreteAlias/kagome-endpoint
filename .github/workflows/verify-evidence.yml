@@ -1,7 +1,7 @@
 name: Verify saved proof records
 on:
   push:
-    branches: ['verification/mobile-kernel']
+    branches: ['main', 'verification/mobile-kernel']
     paths:
       - '.github/workflows/verify-evidence.yml'
       - 'records/kernel/**'

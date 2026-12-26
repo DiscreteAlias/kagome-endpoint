@@ -1,13 +1,20 @@
-"""Check component evidence or require a complete fresh kernel and physics run."""
+"""Check saved kernel and physics reports, fresh logs, or early components."""
 from pathlib import Path
 import re,sys
 root=Path(__file__).resolve().parent.parent
 std={"propext","Classical.choice","Quot.sound"}
 def need(ok,what):
     if not ok: raise SystemExit('Audit failure: '+str(what))
-need(len(sys.argv) in (1,4),'use no arguments, or replay.log columns.log full-physics.log')
-full=len(sys.argv)==4
-logs=[Path(s) for s in sys.argv[1:]] if full else list((root/'research/logs').glob('*.log'))
+args=sys.argv[1:]
+full=args!=['--components']
+if not full:
+    logs=sorted((root/'research/logs').glob('*.log'))
+elif not args:
+    logs=[root/'records/kernel'/name for name in ('replay.log','columns.log','full-physics.log')]
+    print('Checking saved kernel and physics reports.')
+else:
+    need(len(args)==3,'use no arguments, --components, or replay.log columns.log full-physics.log')
+    logs=[Path(s) for s in args]
 seen=set()
 for path in logs:
     s=path.read_text()
@@ -30,7 +37,8 @@ if full:
     check('Fast.mobileEventsAligned Fast.mobileEventsSorted Fast.mobile_grouped')
     check('Evaluated.mobile_result Evaluated.mobile_exact Evaluated.mobile_quotient Evaluated.mobile_packet_iff')
     a,b,c=[p.read_text() for p in logs]
-    need('mobile decoded rows match gzip input byte for byte' in a,'missing input audit')
+    for witness in ('triangle','mobile'):
+        need(witness+' decoded rows match gzip input byte for byte' in a,'missing '+witness+' input audit')
     need('Both complete witness certificates and packet identities passed kernel replay.' in b,'missing complete evaluation')
     need('Witness audit passed.' in c,'missing physics audit')
     mods={p.stem for p in (root/'physics/Kagome/Endpoint').glob('*.lean')}
@@ -38,12 +46,12 @@ if full:
     need(mods==set(built) and len(mods)==len(built),'physics module coverage')
     check('mobile_rows triangle_formula mobile_formula triangle_exteriors mobile_exteriors triangle_closed mobile_closed triangle_blocks mobile_blocks triangle_pair_polynomial mobile_pair_polynomial mobile_pair_crossing','Kagome.Certificate.Evaluated.')
     check('physical_opening fixed_excess_lower fixed_excess_limit heisenberg_limit CellEnergy.split CellGeometry.partition CellReturn.inward reverse_cells eventual_split fixed_excess_rate heisenberg_rate Tile.realize Tile.patch Tile.norm_exact Tile.energy_exact','Kagome.Endpoint.')
-    check('triangle_state triangle_upper triangle_xxz mobile_state mobile_xxz mobile_upper mobile_fixed mobile_eventually triangle_cutoff mobile_short mobile_cutoff','Kagome.Endpoint.Witness.')
+    check('triangle_state triangle_upper triangle_xxz mobile_state mobile_xxz mobile_upper mobile_fixed mobile_eventually triangle_cutoff mobile_short mobile_cutoff mobile_threshold','Kagome.Endpoint.Witness.')
     for source in [root/'Audit.lean',*(root/'physics').glob('*.lean'),*(root/'evaluations').glob('*.lean')]:
         for name in re.findall(r'^#print axioms (\S+)',source.read_text(),re.M):
             need(name in seen or any(s.endswith('.'+name) for s in seen),'missing '+name)
 else:
-    print('Recorded triangle certificate and component reports checked. Full mobile and downstream kernel replays remain open.')
+    print('Checked only the early component reports. Omit --components for both full certificates and the physics audit.')
 sources=[*root.glob('*.lean')]
 for d in ['Kagome','physics','evaluations','reflection']:
     sources.extend((root/d).rglob('*.lean'))

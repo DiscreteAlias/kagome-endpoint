@@ -180,4 +180,4 @@ The proposed displacement constants are generated from the saved command-line ou
 
 ## Verification records
 
-[The complete audit](records/kernel/README.md) records the parallel run for this branch. Files under `records/v3` preserve the v0.1.0 run. Earlier pilot studies and independent checks remain in `research/logs`.
+[The complete audit](records/kernel/README.md) records the parallel run for the v0.2.0 proofs. Files under `records/v3` preserve the v0.1.0 run. Earlier pilot studies and independent checks remain in `research/logs`.

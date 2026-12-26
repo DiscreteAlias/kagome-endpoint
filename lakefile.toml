@@ -1,5 +1,5 @@
 name = "kagomeEndpoint"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["Kagome", "contract"]
 
 [[lean_lib]]

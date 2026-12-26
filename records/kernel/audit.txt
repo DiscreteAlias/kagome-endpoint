@@ -1,0 +1,29 @@
+Kagome endpoint v0.2.0
+Lean 4.24.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+
+The 10,026-row triangle and 600,000-row mobile witnesses passed kernel checking.
+All five columns are proved at every displacement, including zero off support.
+The 3,477 module records cover both finite proofs and their auxiliary checks.
+A fresh Lean import reported axiom dependencies for 31 key declarations.
+
+The physics rebuild checked 156 pinned upstream modules and 58 endpoint
+modules, followed by separate and combined witness checks. The physical
+upper bounds, finite packet thresholds, fixed-excess limit and two-sided
+rate retain their hypotheses and numerical conclusions.
+
+The reports cover 125 distinct certificate declarations and 118 physics
+declarations. Each depends on at most propext, Classical.choice and Quot.sound.
+All four native_decide calls from v0.1.0 have been removed. Twenty physical
+declarations lost Lean.trustCompiler and Lean.ofReduceBool.
+
+The new proof uses Replay.RowFacts and ExactColumns. Lean proves the original
+Exterior.check equalities. Executable regression tests cover the direct
+Replay.output trace separately. The physical theorems do not assume it.
+
+Recorded proof run
+https://github.com/DiscreteAlias/kagome-endpoint/actions/runs/51999730461
+Proof revision 4504f98f5481a8813adcb7b97b445cf160508222
+
+Run python3 -B verify.py from the extracted source to check the saved
+evidence. See KERNEL.md for a fresh parallel build and PROOFS.md for the
+physical hypotheses. The complete reports are under records/kernel/.
