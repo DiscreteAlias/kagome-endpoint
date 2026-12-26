@@ -1,0 +1,14 @@
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+/replay.log
+/columns.log
+/full-physics.log
+/build-logs/
+/.env
+/.env.*
+/.vscode/
+/.idea/
+.DS_Store

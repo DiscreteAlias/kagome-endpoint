@@ -1,0 +1,94 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (245 jobs).
+Checking evaluations.RowsTriangle
+'Kagome.Certificate.Evaluated.triangle_direct' depends on axioms: [propext,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m1.900s
+user	0m1.629s
+sys	0m0.262s
+Checking evaluations.PairsTriangle
+'Kagome.Certificate.Evaluated.triangle_exteriors' depends on axioms: [propext,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m4.637s
+user	0m4.176s
+sys	0m0.467s
+Checking evaluations.RowsMobile
+'Kagome.Certificate.Evaluated.mobile_direct' depends on axioms: [propext,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m36.376s
+user	0m35.651s
+sys	0m0.570s
+Checking evaluations.PairsMobile
+'Kagome.Certificate.Evaluated.mobile_exteriors' depends on axioms: [propext,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+
+real	0m55.855s
+user	0m54.715s
+sys	0m0.966s
+Running the triangle mutation controls
+Both computations accept the original table
+Both computations reject ring kinetic +1
+Both computations reject radial hop sign
+Both computations reject zero-shift hop halved
+Both computations reject off-axis density +1
+Both computations reject missing shift
+Both computations reject spurious shift
+Direct computation rejects a repeated word
+Checking evaluations.Results
+'Kagome.Certificate.Evaluated.triangle_three' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Certificate.Evaluated.mobile_three' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_closed' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Certificate.Evaluated.mobile_closed' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Certificate.Evaluated.mobile_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_pair_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Certificate.Evaluated.mobile_pair_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Certificate.Evaluated.mobile_pair_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Both contraction methods and packet identities passed.

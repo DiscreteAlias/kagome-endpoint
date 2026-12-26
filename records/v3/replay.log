@@ -1,0 +1,118 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (10 jobs).
+Verified isolated bridge 46656 93312 62208
+Verified adjacent pair on ring 7776 31104 15552
+Verified vacant ring and two bridges 7776 31104 10368
+Verified constructive hop 54432 139968 62208
+Verified opposite sign 54432 108864 62208
+Verified destructive hops including one shift 54432 93312 62208
+Verified both translated adjoints, row order, global sign and amplitude scaling
+Rejected expected 1 to 600000 rows
+Rejected duplicate translation class
+Rejected repeated or unsorted factor
+Rejected repeated ring
+Rejected unsorted positions
+Rejected coordinate or label out of range
+Rejected coordinate or label out of range
+Rejected coordinate or label out of range
+Rejected coordinate or label out of range
+Rejected excess must be one
+Rejected first position must be the origin
+Rejected expected an amplitude and triples
+Rejected expected an amplitude and triples
+Rejected invalid amplitude
+Rejected invalid amplitude
+Rejected expected a decimal integer
+Rejected more than five rings
+Rejected more than eight factors
+Rejected expected 10026 translation classes
+Rejected expected 600000 translation classes
+PASS
+All five triangle columns match at every displacement.
+Build completed successfully (13 jobs).
+All five mobile columns match at every displacement.
+Build completed successfully (12 jobs).
+Build completed successfully (12 jobs).
+Build completed successfully (12 jobs).
+Build completed successfully (12 jobs).
+Build completed successfully (12 jobs).
+Build completed successfully (12 jobs).
+Build completed successfully (12 jobs).
+Build completed successfully (8 jobs).
+Build completed successfully (65 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (14 jobs).
+Build completed successfully (128 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (22 jobs).
+Build completed successfully (14 jobs).
+Build completed successfully (128 jobs).
+Build completed successfully (235 jobs).
+'Kagome.Certificate.gram_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.cycle_crystal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.translate_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.lookup_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Packed.triangle_valid' depends on axioms: [propext, Quot.sound]
+'Kagome.Certificate.Packed.mobile_valid' depends on axioms: [propext, Quot.sound]
+'Kagome.Certificate.Packet.verified_norm' depends on axioms: [propext, Quot.sound]
+'Kagome.Certificate.Packet.verified_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Packet.packet_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.small_data' depends on axioms: [propext, Quot.sound]
+'Kagome.Certificate.large_data' depends on axioms: [propext, Quot.sound]
+'Kagome.Certificate.small_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.large_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.small_price' depends on axioms: [propext, Quot.sound]
+'Kagome.Certificate.large_price' depends on axioms: [propext, Quot.sound]
+'Kagome.Certificate.packet_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.packet_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.packet_100000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Fixed.Projection.Geometry.weighted_repair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Fixed.Projection.Torus.grid_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Fixed.Projection.Torus.Z_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Fixed.Projection.Torus.near_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Fixed.Packing.repack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Fixed.Packing.Repacking.placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Packed.pair_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.triangle_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.mobile_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.small_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.large_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.makeTables_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.charge_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.create_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.triangle_operator' does not depend on any axioms
+'Kagome.Certificate.Local.bridge_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.bridge_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.create_crystal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.omitted_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.makeTables_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.aligned_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.aligned_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.exterior_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.exterior_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Replay.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Replay.Properties.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Exterior.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Exterior.all_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Closed.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Closed.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Closed.recover' depends on axioms: [propext, Quot.sound]
+'Kagome.Certificate.Closed.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.closed_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.closed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.closed_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Local.closed_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+triangle decoded rows match gzip input byte for byte
+mobile decoded rows match gzip input byte for byte

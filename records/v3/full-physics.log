@@ -1,0 +1,383 @@
+Verified 156 upstream Lean modules, toolchain and Lake configuration.
+Checking Kagome.Endpoint.Rate
+Checking Kagome.Endpoint.Stitch
+Checking Kagome.Endpoint.Physical
+Checking Kagome.Endpoint.Density
+Checking Kagome.Endpoint.Embed
+Checking Kagome.Endpoint.Localization
+Checking Kagome.Endpoint.Convergence
+Checking Kagome.Endpoint.Bounds
+Checking Kagome.Endpoint.Periodic
+Checking Kagome.Endpoint.Results
+Checking Kagome.Endpoint.LocalSpinMap
+Checking Kagome.Endpoint.Opening
+Checking Kagome.Endpoint.LocalSpinGram
+Checking Kagome.Endpoint.LocalSpin
+Checking Kagome.Endpoint.LocalSpinBudgets
+Checking Kagome.Endpoint.OpeningWinners
+Checking Kagome.Endpoint.LocalSpinOpening
+Checking Kagome.Endpoint.OpeningOffsets
+Checking Kagome.Endpoint.OpeningTests
+Checking Kagome.Endpoint.OpeningGeometry
+Checking Kagome.Endpoint.OpeningPair
+Checking Kagome.Endpoint.Limit
+Checking Kagome.Endpoint.FromRows
+Checking Kagome.Endpoint.CellEnergySlice
+Checking Kagome.Endpoint.CellEnergyTrace
+Checking Kagome.Endpoint.CellEnergy
+Checking Kagome.Endpoint.CellGeometry
+Checking Kagome.Endpoint.CellReturn
+Checking Kagome.Endpoint.CellArray
+Checking Kagome.Endpoint.TwoSided
+Checking Kagome.Endpoint.RingGeometry
+Checking Kagome.Endpoint.RingGeometryFaces
+Checking Kagome.Endpoint.RingGeometrySector
+Checking Kagome.Endpoint.RingGeometryCost
+Checking Kagome.Endpoint.TileLabels
+Checking Kagome.Endpoint.TileLabelsNorm
+Checking Kagome.Endpoint.TileLocal
+Checking Kagome.Endpoint.TileLocalBlocks
+Checking Kagome.Endpoint.TileMasks
+Checking Kagome.Endpoint.TileWave
+Checking Kagome.Endpoint.TileSumDefs
+Checking Kagome.Endpoint.TileSumIndex
+Checking Kagome.Endpoint.TileSumAlign
+Checking Kagome.Endpoint.TileSumBilinear
+Checking Kagome.Endpoint.TileSum
+Checking Kagome.Endpoint.TileDiagLocal
+Checking Kagome.Endpoint.TileDiagPacked
+Checking Kagome.Endpoint.TileDiag
+Checking Kagome.Endpoint.TileJoin
+Checking Kagome.Endpoint.TilePacket
+Checking Kagome.Endpoint.TileExpand
+Checking Kagome.Endpoint.TileNorm
+Checking Kagome.Endpoint.TileAction
+Checking Kagome.Endpoint.TileBilinear
+Checking Kagome.Endpoint.TileBilinearBlocks
+Checking Kagome.Endpoint.TileVectorBlocks
+Checking Kagome.Endpoint.TileEnergy
+Checking Kagome.Endpoint.Realize
+'Kagome.Endpoint.Sweep.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.rate_and_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Patch.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Patch.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Patch.periodic_of_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.plane_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Stitch.repack_and_stitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Density.exact_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Density.uniform_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Localization.Inputs.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Localization.ambiguity_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Localization.branch_empty_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Convergence.trialCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Convergence.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Convergence.tendsto_of_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Convergence.fixed_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Convergence.fixed_excess_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.bulk_le_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.bulk_le_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.packetPrice_tends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.PacketRealization.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.upper_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.upper_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.bulk_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.bulk_28208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.bulk_100000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Window.match_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.periodic_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.periodic_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.endpoint_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.fixed_packet_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.rowNorm_eq' depends on axioms: [propext, Quot.sound]
+'Kagome.Endpoint.blocks_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.rowPrice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.RowRealization.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.upper_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.fixed_excess_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.fixed_excess_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.physical_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.heisenberg_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.two_sided_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Opening.open_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.LocalSpin.physical_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.LocalSpin.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.OpeningTests.finite_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.OpeningTests.eventual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kagome.Endpoint.fixed_excess_limit {m : ℕ} {Δ : ℝ} (hm : 0 < m) (hΔ : -(1 / 2) < Δ) :
+  Filter.Tendsto (fun n => E n m Δ) Filter.atTop (nhds (ε m Δ))
+Kagome.Endpoint.fixed_excess_lower {m : ℕ} {Δ : ℝ} (hm : 0 < m) (hΔ : -(1 / 2) < Δ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ε m Δ - openingConstant m Δ / ↑(Kagome.Variational.side n) ≤ E n m Δ
+def Kagome.Endpoint.E : ℕ → ℕ → ℝ → ℝ :=
+fun n m Δ => sInf (periodic n m Δ)
+def Kagome.Endpoint.ε : ℕ → ℝ → ℝ :=
+fun m Δ => sInf (plane m Δ)
+def Kagome.Endpoint.periodic : ℕ → ℕ → ℝ → Set ℝ :=
+fun n m Δ =>
+  {e |
+    ∃ X,
+      Kagome.Variational.Attains (Kagome.Variational.ex (Kagome.Variational.side n))
+        (Kagome.Variational.ey (Kagome.Variational.side n)) Δ X (Kagome.Variational.volume n / 9 + m) e}
+def Kagome.Endpoint.plane : ℕ → ℝ → Set ℝ :=
+fun m Δ => {e | Nonempty (Patch m Δ e)}
+structure Kagome.Endpoint.Patch (m : ℕ) (Δ e : ℝ) : Type
+number of parameters: 3
+fields:
+  Kagome.Endpoint.Patch.C : Finset Kagome.Variational.Plane
+  Kagome.Endpoint.Patch.S : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane)
+  Kagome.Endpoint.Patch.p : Kagome.Variational.PatchState
+  Kagome.Endpoint.Patch.mono : ∀ z ∈ self.C, ↑z.1 - ↑z.2 = 0
+  Kagome.Endpoint.Patch.cover : Kagome.Variational.Covers Kagome.Variational.eastStep Kagome.Variational.northStep
+      self.C self.S
+  Kagome.Endpoint.Patch.supported : Kagome.Variational.On self.S self.p
+  Kagome.Endpoint.Patch.sector : Kagome.Spin.Sector (self.C.card + m) self.p
+  Kagome.Endpoint.Patch.pos : 0 < Kagome.Variational.weightD self.S self.p
+  Kagome.Endpoint.Patch.energy : (↑(self.C.card + m) * Kagome.Variational.weightD self.S self.p +
+          ∑ f ∈ faces self.S, value self.S self.p Δ f) /
+        Kagome.Variational.weightD self.S self.p =
+      e
+constructor:
+  Kagome.Endpoint.Patch.mk {m : ℕ} {Δ e : ℝ} (C : Finset Kagome.Variational.Plane)
+    (S : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane)) (p : Kagome.Variational.PatchState)
+    (mono : ∀ z ∈ C, ↑z.1 - ↑z.2 = 0)
+    (cover : Kagome.Variational.Covers Kagome.Variational.eastStep Kagome.Variational.northStep C S)
+    (supported : Kagome.Variational.On S p) (sector : Kagome.Spin.Sector (C.card + m) p)
+    (pos : 0 < Kagome.Variational.weightD S p)
+    (energy :
+      (↑(C.card + m) * Kagome.Variational.weightD S p + ∑ f ∈ faces S, value S p Δ f) / Kagome.Variational.weightD S p =
+        e) :
+    Patch m Δ e
+'Kagome.Endpoint.CellEnergy.split_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.CellEnergy.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.CellGeometry.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.CellReturn.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.CellReturn.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.CellReturn.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.CellReturn.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.reverse_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.eventual_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.fixed_excess_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.heisenberg_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kagome.Endpoint.fixed_excess_rate {m : ℕ} {Δ : ℝ} (hm : 0 < m) (hΔ : -(1 / 2) < Δ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, |E n m Δ - ε m Δ| ≤ convergenceConstant m Δ / ↑(Kagome.Variational.side n)
+Kagome.Endpoint.heisenberg_rate (m : ℕ) (hm : 0 < m) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, |E n m 1 - ε m 1| ≤ convergenceConstant m 1 / ↑(Kagome.Variational.side n)
+def Kagome.Endpoint.convergenceConstant : ℕ → ℝ → ℝ :=
+fun m Δ =>
+  rateConstant (Convergence.loss (LocalSpin.badConstant Δ) (LocalSpin.ambiguityConstant Δ 18))
+    (Convergence.overhead (LocalSpin.badConstant Δ) (LocalSpin.ambiguityConstant Δ 18) (LocalSpin.bound Δ))
+    (Convergence.cap m Δ) m
+'Kagome.Endpoint.RingGeometry.ring_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.RingGeometry.bridge_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.RingGeometry.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.RingGeometry.cost_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.word_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.norm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.dot_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.triangle_kinetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.triangle_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.config_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.Valid.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.wave_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.packet_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.packet_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.raise_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.raise_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.pairK_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.pairD_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.kinetic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.hopping_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.density_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.ringP_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.bridgeD_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.rowGram_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.join_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.join_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.norm_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.energy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.realize_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.from_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.periodic_from_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kagome.Endpoint.Tile.norm_exact {s : Kagome.Certificate.Sheet} (h : Kagome.Certificate.Closed s) (k : ℕ) :
+  Kagome.Variational.weightD (RingGeometry.support (Tile.chart s k) (Tile.rim s k)) (Tile.physical s k) =
+    Tile.scale (Tile.chart s k) * ↑k * ↑k * ↑(rowNorm s.tree)
+Kagome.Endpoint.Tile.energy_exact {s : Kagome.Certificate.Sheet} (h : Kagome.Certificate.Closed s) (k : ℕ) (Δ : ℝ) :
+  2 *
+      unscaled (RingGeometry.centres (Tile.chart s k)) (RingGeometry.support (Tile.chart s k) (Tile.rim s k))
+        (Tile.physical s k) Δ =
+    Tile.scale (Tile.chart s k) *
+      (↑(blocks Kagome.Certificate.Columns.h k s.tree) + Δ * ↑(blocks Kagome.Certificate.Columns.p k s.tree))
+Kagome.Endpoint.Tile.realize {s : Kagome.Certificate.Sheet} (h : Kagome.Certificate.Closed s) (k : ℕ) :
+  RowRealization s.tree k
+Kagome.Endpoint.Tile.from_sheet {s : Kagome.Certificate.Sheet} (h : Kagome.Certificate.Closed s) (hd : 0 < s.D) {Δ : ℝ}
+  (hΔ : -(1 / 2) ≤ Δ) : Kagome.Variational.bulkWidth Δ ≤ ε 1 Δ ∧ ε 1 Δ ≤ price s Δ
+def Kagome.Endpoint.Tile.physical : Kagome.Certificate.Sheet → ℕ → Kagome.Variational.PatchState :=
+fun s k => Tile.packet (Tile.chart s k) (Tile.rows s) k
+def Kagome.Endpoint.Tile.packet : Finset Kagome.Certificate.Pos →
+  List Kagome.Certificate.Row → ℕ → Kagome.Variational.PatchState :=
+fun C rs k =>
+  (List.map (fun a => (List.map (fun u => u.coeff • Tile.vector C (Tile.word u a)) rs).sum)
+      (Kagome.Certificate.Packet.anchors k)).sum
+def Kagome.Endpoint.Tile.wave : Finset Kagome.Certificate.Pos →
+  Finset Tile.BondKey → (Kagome.Certificate.Pos → Tile.Mode) → Kagome.Variational.PatchState :=
+fun C A F t => if Tile.Valid C A t then ↑(∏ z ∈ C, F z (Tile.read t z)) else 0
+structure Kagome.Endpoint.RowRealization (t : Kagome.Certificate.Packed.Tree) (n : ℕ) : Type
+number of parameters: 2
+fields:
+  Kagome.Endpoint.RowRealization.C : Finset Kagome.Variational.Plane
+  Kagome.Endpoint.RowRealization.S : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane)
+  Kagome.Endpoint.RowRealization.p : Kagome.Variational.PatchState
+  Kagome.Endpoint.RowRealization.scale : ℝ
+  Kagome.Endpoint.RowRealization.pos : 0 < self.scale
+  Kagome.Endpoint.RowRealization.mono : ∀ z ∈ self.C, ↑z.1 - ↑z.2 = 0
+  Kagome.Endpoint.RowRealization.cover : Kagome.Variational.Covers Kagome.Variational.eastStep
+      Kagome.Variational.northStep self.C self.S
+  Kagome.Endpoint.RowRealization.supported : Kagome.Variational.On self.S self.p
+  Kagome.Endpoint.RowRealization.sector : Kagome.Spin.Sector (self.C.card + 1) self.p
+  Kagome.Endpoint.RowRealization.norm : Kagome.Variational.weightD self.S self.p = self.scale * ↑n * ↑n * ↑(rowNorm t)
+  Kagome.Endpoint.RowRealization.hopping : 2 * unscaled self.C self.S self.p 0 =
+      self.scale * ↑(blocks Kagome.Certificate.Columns.h n t)
+  Kagome.Endpoint.RowRealization.density : 2 * (unscaled self.C self.S self.p 1 - unscaled self.C self.S self.p 0) =
+      self.scale * ↑(blocks Kagome.Certificate.Columns.p n t)
+constructor:
+  Kagome.Endpoint.RowRealization.mk {t : Kagome.Certificate.Packed.Tree} {n : ℕ} (C : Finset Kagome.Variational.Plane)
+    (S : Finset (Kagome.Plateau.Spins Kagome.Variational.Plane)) (p : Kagome.Variational.PatchState) (scale : ℝ)
+    (pos : 0 < scale) (mono : ∀ z ∈ C, ↑z.1 - ↑z.2 = 0)
+    (cover : Kagome.Variational.Covers Kagome.Variational.eastStep Kagome.Variational.northStep C S)
+    (supported : Kagome.Variational.On S p) (sector : Kagome.Spin.Sector (C.card + 1) p)
+    (norm : Kagome.Variational.weightD S p = scale * ↑n * ↑n * ↑(rowNorm t))
+    (hopping : 2 * unscaled C S p 0 = scale * ↑(blocks Kagome.Certificate.Columns.h n t))
+    (density : 2 * (unscaled C S p 1 - unscaled C S p 0) = scale * ↑(blocks Kagome.Certificate.Columns.p n t)) :
+    RowRealization t n
+All physics modules and the kernel audits passed.
+Checking the separate compiler-assisted numerical theorems.
+Checking TriangleProof
+'Kagome.Endpoint.Witness.small_verified' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.triangle_state' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.triangle_patch' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.triangle_xxz' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.triangle_upper' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Kagome.Endpoint.Witness.triangle_state (k : ℕ) : RowRealization Packed.triangle k
+Kagome.Endpoint.Witness.triangle_upper :
+  bulkWidth 1 ≤ ε 1 1 ∧ ε 1 1 ≤ 444281162 / 2700549781 ∧ 444281162 / 2700549781 < 1 / 6
+Checking MobileProof
+'Kagome.Endpoint.Witness.large_verified' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_state' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_patch' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_xxz' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_upper' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Kagome.Endpoint.Witness.mobile_state (k : ℕ) : RowRealization Packed.mobile k
+Kagome.Endpoint.Witness.mobile_xxz {Δ : ℝ} (hΔ : -(1 / 2) ≤ Δ) :
+  bulkWidth Δ ≤ ε 1 Δ ∧ ε 1 Δ ≤ (9055099028791680 + Δ * 2839598983287344) / (2 * 46655963626839540)
+Kagome.Endpoint.Witness.mobile_upper :
+  bulkWidth 1 ≤ ε 1 1 ∧ ε 1 1 ≤ 36264323207558 / 284487583090485 ∧ 36264323207558 / 284487583090485 < 51 / 400
+Kagome.Endpoint.Witness.mobile_fixed : bulkWidth 1 < 51 / 400
+Kagome.Endpoint.Witness.mobile_eventually : ∀ᶠ (n : ℕ) in atTop, finiteWidth n 1 ≤ E n 1 1 ∧ E n 1 1 < 51 / 400
+Checking WitnessAudit
+'Kagome.Endpoint.Tile.finite_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.chart_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Tile.periodic_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Endpoint.Witness.triangle_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_short' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Kagome.Endpoint.Witness.triangle_cutoff {n : ℕ} (h : 1185 ≤ side n) : finiteWidth n 1 ≤ E n 1 1 ∧ E n 1 1 < 1 / 6
+Kagome.Endpoint.Witness.mobile_short {n : ℕ} (h : 126 ≤ side n) : finiteWidth n 1 ≤ E n 1 1 ∧ E n 1 1 < 3 / 20
+'Kagome.Endpoint.Witness.mobile_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Kagome.Endpoint.Witness.mobile_cutoff {n : ℕ} (h : 84645 ≤ side n) : finiteWidth n 1 ≤ E n 1 1 ∧ E n 1 1 < 51 / 400
+'Kagome.Endpoint.Witness.triangle_limit' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_limit' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.mobile_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.bulk_of_mobile' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Kagome.Endpoint.Witness.bulk_of_family' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Kagome.Endpoint.Witness.mobile_threshold {k : ℕ} (hk : 0 < k) : rowPrice Packed.mobile 1 k < 51 / 400 ↔ 28208 ≤ k
+Kagome.Endpoint.Witness.bulk_of_mobile (r : RowRealization Packed.mobile 28208) : bulkWidth 1 < 51 / 400
+Kagome.Endpoint.Witness.bulk_of_family (states : ∀ᶠ (k : ℕ) in atTop, Nonempty (RowRealization Packed.mobile k)) :
+  bulkWidth 1 ≤ ε 1 1 ∧ ε 1 1 ≤ 36264323207558 / 284487583090485 ∧ 36264323207558 / 284487583090485 < 51 / 400
+Witness audit passed.

@@ -1,0 +1,30 @@
+Verified isolated bridge 46656 93312 62208
+Verified adjacent pair on ring 7776 31104 15552
+Verified vacant ring and two bridges 7776 31104 10368
+Verified constructive hop 54432 139968 62208
+Verified opposite sign 54432 108864 62208
+Verified destructive hops including one shift 54432 93312 62208
+Verified both translated adjoints, row order, global sign and amplitude scaling
+Rejected expected 1 to 600000 rows
+Rejected duplicate translation class
+Rejected repeated or unsorted factor
+Rejected repeated ring
+Rejected unsorted positions
+Rejected coordinate or label out of range
+Rejected coordinate or label out of range
+Rejected coordinate or label out of range
+Rejected coordinate or label out of range
+Rejected excess must be one
+Rejected first position must be the origin
+Rejected expected an amplitude and triples
+Rejected expected an amplitude and triples
+Rejected invalid amplitude
+Rejected invalid amplitude
+Rejected expected a decimal integer
+Rejected more than five rings
+Rejected more than eight factors
+Rejected expected 10026 translation classes
+Rejected expected 600000 translation classes
+Verified triangle 1166637505392 294879902976 88979020992 7 shifts, independent bond table and packets
+Verified mobile 46655963626839540 9055099028791680 2839598983287344 13 shifts, independent bond table and packets
+PASS

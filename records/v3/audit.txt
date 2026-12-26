@@ -1,0 +1,5 @@
+153 audited declarations use at most the three standard Lean axioms.
+33 audited declarations use compiler evaluations from four source checks.
+Both witness sizes and both contraction methods checked. Mutation controls passed.
+All 58 physics modules are covered in the recorded build.
+The two-sided rate and general packet construction are independent of native evaluations.

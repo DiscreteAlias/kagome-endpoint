@@ -1,0 +1,10 @@
+name = "kagomeEndpoint"
+version = "0.1.0"
+defaultTargets = ["Kagome", "contract"]
+
+[[lean_lib]]
+name = "Kagome"
+
+[[lean_exe]]
+name = "contract"
+root = "Contract"

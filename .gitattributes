@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gz binary
+Kagome/Certificate/Data/*.lean linguist-generated=true
+Kagome/Certificate/Checks/*.lean linguist-generated=true
+Kagome/Certificate/Diagonal/*.lean linguist-generated=true
+records/** linguist-generated=true
