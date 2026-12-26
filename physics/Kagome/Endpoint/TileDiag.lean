@@ -79,7 +79,7 @@ private theorem mul_map_sum {α : Type} (n : ℤ) (xs : List α) (F : α → ℤ
     n * (xs.map F).sum = (xs.map fun x => n * F x).sum := by
   induction xs <;> simp_all [mul_add]
 
-private theorem diag_sum (h : Closed s)
+private theorem diag_sum (h : ExactColumns s)
     (ha : Fits C (Replay.decoded s.tree) a) (hb : Fits C (Replay.decoded s.tree) b)
     (F : List Token → List Token → ℤ) (D : ℕ → ℕ)
     (off : ∀ u ∈ Replay.decoded s.tree, ∀ v ∈ Replay.decoded s.tree,
@@ -91,7 +91,7 @@ private theorem diag_sum (h : Closed s)
         6^6 * (u.coeff * u.coeff * F (word u a) (word u a)) = 6^C.card * D x) :
     6^C.card * (if a = b then ((s.tree.rows.map D).sum : ℤ) else 0) =
     6^6 * rowPairs (Replay.decoded s.tree) a b F := by
-  obtain ⟨_,p⟩ := h.table
+  have p := h.table
   let rs := Replay.decoded s.tree
   let G := fun u : Row =>
     if a = b then u.coeff * u.coeff * F (word u a) (word u a) else 0
@@ -132,7 +132,7 @@ private theorem scaled_norm {x : ℕ}
   unfold Row.norm
   ring
 
-theorem rowGram_sum (h : Closed s)
+theorem rowGram_sum (h : ExactColumns s)
     (ha : Fits C (Replay.decoded s.tree) a) (hb : Fits C (Replay.decoded s.tree) b) :
     6^C.card * (if a = b then (rowNorm s.tree : ℤ) else 0) =
       6^6 * rowPairs (Replay.decoded s.tree) a b (rowGram C) := by
@@ -141,7 +141,7 @@ theorem rowGram_sum (h : Closed s)
   · rintro x _ rfl hu c _
     exact scaled_norm hu c
 
-theorem ringP_sum (h : Closed s)
+theorem ringP_sum (h : ExactColumns s)
     (ha : Fits C (Replay.decoded s.tree) a) (hb : Fits C (Replay.decoded s.tree) b) :
     6^C.card * (Local.blockColumns s.tree (b.minus a)).ringDensity =
       6^6 * rowPairs (Replay.decoded s.tree) a b (totalPair C ringP) := by
@@ -154,7 +154,7 @@ theorem ringP_sum (h : Closed s)
     push_cast
     ring
 
-theorem bridgeD_sum (h : Closed s)
+theorem bridgeD_sum (h : ExactColumns s)
     (ha : Fits C (Replay.decoded s.tree) a) (hb : Fits C (Replay.decoded s.tree) b) :
     6^C.card * (Local.blockColumns s.tree (b.minus a)).bridgeDiagonal =
       6^6 * rowPairs (Replay.decoded s.tree) a b (totalPair C bridgeD) := by

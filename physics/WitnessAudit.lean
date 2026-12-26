@@ -33,7 +33,7 @@ private theorem token_box {a z : Pos} {u : Row} {t : Token}
   · rcases three i with rfl|rfl|rfl <;>
       simp [Opening.Box,centre,Pos.fine,Pos.plus,Token.move,step] <;> omega
 
-theorem chart_box (h : Closed s) (k : ℕ) :
+theorem chart_box (h : ExactColumns s) (k : ℕ) :
     ∀ z ∈ centres (chart s k), Opening.Box (3*k+20) (-(k:ℤ)-6,-8) z := by
   intro z hz
   obtain ⟨b,hb,rfl⟩ := mem_image.mp hz
@@ -48,7 +48,7 @@ theorem chart_box (h : Closed s) (k : ℕ) :
 
 /-- The crystal is restored outside the chart. The box constrains only
 its ring centres, so no second margin is needed for the bridge sites. -/
-theorem periodic_box (h : Closed s) (hd : 0 < s.D) (hk : 0 < k) (Δ : ℝ)
+theorem periodic_box (h : ExactColumns s) (hd : 0 < s.D) (hk : 0 < k) (Δ : ℝ)
     (fit : 3*k+20 ≤ side n) : packetPrice s Δ k ∈ periodic n 1 Δ := by
   let w := patch h hd hk Δ
   let d := side_three n
@@ -75,7 +75,7 @@ theorem periodic_box (h : Closed s) (hd : 0 < s.D) (hk : 0 < k) (Δ : ℝ)
   exact ⟨_, all⟩
 
 
-theorem finite_box {Δ : ℝ} (hΔ : -(1/2) ≤ Δ) (h : Closed s) (hd : 0 < s.D)
+theorem finite_box {Δ : ℝ} (hΔ : -(1/2) ≤ Δ) (h : ExactColumns s) (hd : 0 < s.D)
     (hk : 0 < k) (fit : 3*k+20 ≤ side n) :
     finiteWidth n Δ ≤ E n 1 Δ ∧ E n 1 Δ ≤ packetPrice s Δ k := by
   have trial := periodic_box h hd hk Δ fit

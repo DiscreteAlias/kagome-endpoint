@@ -1,0 +1,7 @@
+'Kagome.Certificate.Fast.channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.Probe.first_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.triangleEventsPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_from_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.mobile_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.ExactColumns.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]

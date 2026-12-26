@@ -12,3 +12,10 @@ __pycache__/
 /.vscode/
 /.idea/
 .DS_Store
+
+# Regenerated numerical proposals
+/Kagome/Certificate/CanonicalMobileRoute.lean
+/Kagome/Certificate/CanonicalTriangleRoute.lean
+/reflection/generated/*
+!/reflection/generated/*Sample.lean
+/*.tar.zst

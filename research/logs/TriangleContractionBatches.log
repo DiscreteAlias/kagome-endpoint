@@ -1,0 +1,54 @@
+13:16:41 PASS TriangleGroupedPart0 549.2
+13:17:21 PASS TriangleGroupedPart1 588.9
+13:19:31 PASS TriangleGroupedPart52 rc 0 wall 30.6 cpu 18.9 RSS 812820
+13:20:39 PASS TriangleGroupedPart51 rc 0 wall 68.3 cpu 36.7 RSS 752384
+13:21:51 PASS TriangleGroupedPart50 rc 0 wall 71.7 cpu 42.0 RSS 756604
+13:22:00 PASS TriangleGroupedPart2 318.7
+13:23:30 PASS TriangleGroupedPart49 rc 0 wall 99.4 cpu 63.4 RSS 839120
+13:24:36 PASS TriangleGroupedPart4 156.6
+13:24:47 PASS TriangleGroupedPart3 445.6
+13:25:22 PASS TriangleGroupedPart48 rc 0 wall 111.7 cpu 76.7 RSS 1006832
+13:26:13 PASS TriangleGroupedPart47 rc 0 wall 50.8 cpu 43.0 RSS 780236
+13:26:16 PASS TriangleGroupedPart5 99.9
+13:26:16 PASS TriangleGroupedPart6 89.9
+13:27:18 PASS TriangleGroupedPart46 rc 0 wall 65.6 cpu 58.5 RSS 788420
+13:27:49 PASS TriangleGroupedPart26 rc 0 wall 85.5 cpu 73.1 RSS 985220
+13:28:11 PASS TriangleGroupedPart7 114.4
+13:28:47 PASS TriangleGroupedPart45 rc 0 wall 88.3 cpu 72.4 RSS 907156
+13:29:05 PASS TriangleGroupedPart8 168.5
+13:29:24 PASS TriangleGroupedPart27 rc 0 wall 94.3 cpu 82.1 RSS 974648
+13:30:42 PASS TriangleGroupedPart9 150.9
+13:31:10 PASS TriangleGroupedPart44 rc 0 wall 143.3 cpu 103.1 RSS 1008204
+13:31:11 PASS TriangleGroupedPart10 125.9
+13:32:23 PASS TriangleGroupedPart28 rc 0 wall 179.1 cpu 98.9 RSS 1021568
+13:33:34 PASS TriangleGroupedPart43 rc 0 wall 144.1 cpu 63.9 RSS 892016
+13:34:05 PASS TriangleGroupedPart12 174.3
+13:34:21 PASS TriangleGroupedPart11 219.5
+13:35:28 PASS TriangleGroupedPart29 rc 0 wall 184.9 cpu 77.1 RSS 885152
+13:36:07 PASS TriangleGroupedPart42 rc 0 wall 152.7 cpu 59.9 RSS 792824
+13:38:17 PASS TriangleGroupedPart14 235.7
+13:38:38 PASS TriangleGroupedPart15 21.6
+13:38:47 PASS TriangleGroupedPart30 rc 0 wall 199.0 cpu 93.7 RSS 1003716
+13:39:01 PASS TriangleGroupedPart13 295.6
+13:39:12 PASS TriangleGroupedPart16 33.8
+13:39:17 PASS TriangleGroupedPart41 rc 0 wall 190.5 cpu 96.0 RSS 1017756
+13:39:40 PASS TriangleGroupedPart17 38.8
+13:39:43 PASS TriangleGroupedPart18 30.6
+13:39:49 PASS TriangleGroupedPart40 rc 0 wall 31.6 cpu 18.6 RSS 657520
+13:39:59 PASS TriangleGroupedPart31 rc 0 wall 71.7 cpu 40.6 RSS 757900
+13:40:11 PASS TriangleGroupedPart19 30.9
+13:40:25 PASS TriangleGroupedPart39 rc 0 wall 35.8 cpu 17.3 RSS 661052
+13:40:26 PASS TriangleGroupedPart20 43.4
+13:40:54 PASS TriangleGroupedPart32 rc 0 wall 55.8 cpu 22.2 RSS 710220
+13:40:56 PASS TriangleGroupedPart21 45.0
+13:41:03 PASS TriangleGroupedPart38 rc 0 wall 37.8 cpu 17.2 RSS 631884
+13:41:27 PASS TriangleGroupedPart22 61.2
+13:41:28 PASS TriangleGroupedPart37 rc 0 wall 25.6 cpu 15.2 RSS 667672
+13:41:42 PASS TriangleGroupedPart23 46.9
+13:41:55 PASS TriangleGroupedPart33 rc 0 wall 60.9 cpu 21.2 RSS 661332
+13:42:33 PASS TriangleGroupedPart36 rc 0 wall 64.7 cpu 24.2 RSS 666280
+13:42:44 PASS TriangleGroupedPart34 rc 0 wall 48.5 cpu 20.5 RSS 663028
+13:43:17 PASS TriangleGroupedPart25 95.0
+13:43:17 PASS TriangleGroupedPart35 rc 0 wall 44.0 cpu 19.4 RSS 663292
+13:44:04 PASS TriangleGroupedPart24 157.0
+13:46:12 PASS TriangleGrouped 127.3

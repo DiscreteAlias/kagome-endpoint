@@ -74,7 +74,7 @@ private theorem sumAt (f : Columns → Int) (hf : f {} = 0) (ys : List Pos) (hy 
         indicatorSum ys hy,ih ht,List.map_cons,List.sum_cons]
 
 /-- No sparse support or table appears in the left-hand side. -/
-theorem Closed.packet {s : Sheet} (h : Closed s) (f : Columns → Int) (hf : f {} = 0)
+theorem ExactColumns.packet {s : Sheet} (h : ExactColumns s) (f : Columns → Int) (hf : f {} = 0)
     (k : Nat) : fromPairs f k s.tree = translatedSum f k s.entries := by
   unfold fromPairs translatedSum
   apply congrArg List.sum
@@ -83,5 +83,9 @@ theorem Closed.packet {s : Sheet} (h : Closed s) (f : Columns → Int) (hf : f {
   simp only [h.values]
   rw [sumAt f hf _ (anchors_nodup k) a s.entries h.positions]
   simp only [mem_anchors]
+
+theorem Closed.packet {s : Sheet} (h : Closed s) (f : Columns → Int) (hf : f {} = 0)
+    (k : Nat) : fromPairs f k s.tree = translatedSum f k s.entries :=
+  h.exactColumns.packet f hf k
 
 end Kagome.Certificate

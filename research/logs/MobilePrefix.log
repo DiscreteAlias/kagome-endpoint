@@ -1,0 +1,9 @@
+Inputs 32 rows 512 packets 6 nonzero events 1520
+MobileSrc00Data exit 0 wall 19.2 user 9.7 system 2.2 RSS KiB 577784
+
+MobileFirst exit 0 wall 57.1 user 33.2 system 3.8 RSS KiB 866244
+'Kagome.Certificate.Fast.mobileEventsPart00_0Ok' depends on axioms: [propext]
+
+MobileFirstLink exit 0 wall 13.9 user 8.3 system 1.7 RSS KiB 636260
+'Kagome.Certificate.Fast.mobileFirst512' depends on axioms: [propext, Classical.choice, Quot.sound]
+

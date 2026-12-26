@@ -2,6 +2,8 @@
 
 [Overview](README.md) · Lean 4.24.0 · Verification records from 26 December 2026
 
+**Verification status.** This document describes the mathematical development and the intended final declarations. [KERNEL.md](KERNEL.md) records the complete finite triangle proof and the outstanding mobile and downstream work. Release v0.1.0 used compiler evaluation for its two numerical specializations.
+
 `Tile.realize` constructs the spin state for any closed coefficient sheet. `eventual_split` proves the cell decomposition and return to a target torus for fixed positive excess. Both arguments use only standard Lean axioms. The two numerical applications each use two compiler-assisted certificate checks.
 
 ## Main results
@@ -98,11 +100,11 @@ The table gives $U(\Delta)=(H_0+\Delta P)/(2D)$. The isotropic fractions are str
 | Embedded data | `Packed.triangle_valid`, `Packed.mobile_valid`, `Replay.decode_norm` | Signed amplitudes, labels, at most five changed rings, exact excess, counts and weighted norms. Every 125-bit row retains all eight slots. |
 | Two diagonal columns | `triangle_columns`, `mobile_columns`, `small_agreement`, `large_agreement` | Exact integer sums on every row by kernel reduction. The diagonal entries are supported at the origin. |
 | Local matrix | `Local.triangle_operator`, `Local.makeTables_triangle`, `Local.omitted_blocks`, `Local.closed_normalization` | Occupation matrix, charge selection, nonzero bras without duplication, crystal cancellations and spectator weights. |
-| Direct computation | `Replay.output`, `Replay.complete`, `Closed.lookup` | Check canonical order, signed coefficient bounds, mass, distinct words and all transitions. A successful lookup corresponds to an actual translated bra. |
+| Row properties | `Replay.RowFacts`, `ExactColumns.lookup`, `Packed.triangle_unique` | Check canonical order, signed coefficient bounds, mass and distinct words. A successful lookup corresponds to a translated bra. |
 | Second computation | `Exterior.bilinear`, `Exterior.compute_get`, `Exterior.sound`, `Local.exterior_blocks` | Fix the active factors and sum over every ordered pair with equal translated spectators. Grouping by the full spectator word gives exactly that double sum. Both hop orientations count even at zero displacement. |
-| Combined certificate | `Evaluated.triangle_closed`, `Evaluated.mobile_closed`, `Closed.outside` | Both computations on the same packed rows, all five columns at every displacement, and zero outside the listed support. |
+| Combined certificate | `Evaluated.triangle_closed`, `Evaluated.mobile_closed`, `ExactColumns.outside` | Target all five columns at every displacement and zero outside the listed support. |
 | Three new columns | `Evaluated.triangle_blocks`, `Evaluated.mobile_blocks`, `Evaluated.triangle_three`, `Evaluated.mobile_three` | Each of the three entries is a sum of local three-spin blocks. The three sums over support equal the integers above. |
-| All square packets | `Closed.packet`, `Evaluated.mobile_pair_polynomial`, `Witness.mobile_threshold` | Sum over every pair of square anchors, with the multiplicity clipped at zero. The first mobile square below $51/400$ is side 28,208. |
+| All square packets | `ExactColumns.packet`, `Evaluated.mobile_pair_polynomial`, `Witness.mobile_threshold` | Sum over every pair of square anchors, with the multiplicity clipped at zero. The first mobile square below $51/400$ is side 28,208. |
 
 Names are relative to `Kagome.Certificate` and `Kagome.Endpoint`. The two algorithms share the packed data, basis and conventions. The second algorithm avoids the first algorithm's local word replacement and reanchored bra lookup. Lean proves the accelerated second calculation agrees with its mathematical double sum for every integer displacement. No test of hashes substitutes for equality of words.
 
@@ -114,18 +116,9 @@ The denominator is $2Dk^2$. The threshold theorem also treats $k=1,2$. The thres
 
 ## What the axiom audit means
 
-- `Audit.lean`, `physics/Audit.lean`, `physics/LimitAudit.lean`, `physics/RateAudit.lean` and `physics/PacketAudit.lean` check the standalone proofs and the physical extension. Their reported dependencies are contained in `propext`, `Classical.choice` and `Quot.sound`.
-- `evaluations/RowsTriangle.lean`, `PairsTriangle.lean`, `RowsMobile.lean` and `PairsMobile.lean` evaluate four finite equations using `native_decide`. Lean 4.24 reports `Lean.ofReduceBool` and `Lean.trustCompiler` on the resulting theorems. The numerical results in `evaluations/Results.lean`, `physics/TriangleProof.lean`, `physics/MobileProof.lean` and `physics/WitnessAudit.lean` inherit this dependency. The four equations would need new proof terms for an entirely kernel-reduced numerical certificate.
-- Embedded rows are the inputs to the formal statements. The generators, SHA-256 manifest and byte comparisons check their provenance outside the logic. The direct calculation reads no table to generate its output. The second computation checks both directions of agreement, so a missing nonzero position cannot pass. The test harness separately alters six triangle tables and duplicates a word.
-- The package introduces no custom axiom or proof placeholder. The axiom report describes proof dependencies. The audit script checks the module coverage, proof imports, order of specializations and the printed dependencies. Running it on existing logs is a consistency check. Recompiling the sources checks the proofs themselves.
+The four compiler calls have been removed from the development source. `RowFacts` and `ExactColumns` expose the mathematical conclusions used by the physical construction. `Closed` retains its original, stronger program trace. The concrete direct-program equality is covered by an executable regression. Each original exterior checker equality follows from the displacement formula and distinct positions.
 
-## Data and independent checks
-
-The two inputs are [triangle.txt.gz](data/triangle.txt.gz) and [mobile.txt.gz](data/mobile.txt.gz). Both contain integer rows. The first number is a signed amplitude, followed by up to eight triples `x y label` giving translated ring or bridge factors. Labels 1 through 63 specify non-background ring modes. Labels 64 through 66 mark the three bridge directions. The ordering, charge and admissibility conditions are in [Replay.lean](Kagome/Certificate/Replay.lean). The coefficients are fixed trial vectors. The proof checks what they achieve and makes no assumption of optimality. It does not need the original search to be repeated.
-
-Run `python3 -B verify.py` for the offline check. A Python decoder reads the packed 125-bit words from the Lean literals, compares every coefficient and triple with the compressed rows, checks the excess, and computes the weighted norm. It then combines the **saved** displacement columns with the exact square overlap multiplicities to check both rational limits and all three finite thresholds. It checks the two adjacent prices at the mobile crossing. The proof for all positive packet sizes is in [Results.lean](physics/Kagome/Endpoint/Results.lean).
-
-The option `--staged` also checks every path and blob in the Git index against `SHA256SUMS`, plus the manifest itself. This catches extra files and changes from Git filters. These checks establish consistency with the recorded run. Use the Lean commands below to reproduce the contractions and proof terms.
+The short audit checks the retained triangle and component evidence. It can run without Lean. A full fresh audit requires successful Lean replay of both complete inputs, their dependent physical theorems and all generic proofs. See [the trust boundary](KERNEL.md#change-in-the-proof-interface) for a detailed account of the remaining work.
 
 ## Reproduce
 
@@ -140,9 +133,9 @@ Use x86-64 Linux, Git, Python 3.10 or later, Bash, gzip, diff, cmp and [Elan](ht
 )
 ```
 
-The standalone project has no external Lean packages. The replay builds the executable and runs the triangle before the mobile witness. It processes the large data in sixty batches for each kernel reduction and checks that both decoded streams exactly match the original bytes. Set `JOBS=1` on machines with limited memory. Allow time for a cold build. An optional regression, `python3 -B test_contract.py --certificates`, compares the outputs with the earlier independent bond-table digests.
+The core uses Lean 4.24.0 and its standard library. Use `JOBS` for the existing core build and `CERT_JOBS` for the new reductions. The development proof run can require many hours and considerable memory.
 
-The evaluation script loads only project modules compiled by Lake as shared libraries. It runs both methods on the triangle, then both on the mobile witness, followed by the mutation controls and the combined theorems. It leaves the compiled evaluation modules in a separate namespace.
+The evaluation script generates proposed finite data and calls Lean on the proofs in dependency order. The original direct program remains available through `bash tools/regression.sh`. It has no role in the new theorem dependencies.
 
 The physics extension uses Mathlib and the pinned [kagome-plateau checkout](https://github.com/DiscreteAlias/kagome-plateau/tree/134660152fe7447650a9f17acf45048b853a271c). The second block uses a fresh clone inside the ignored build directory. It leaves any sibling checkouts alone.
 
@@ -163,11 +156,11 @@ The physics extension uses Mathlib and the pinned [kagome-plateau checkout](http
 )
 ```
 
-For a proof-only replay without the four compiler evaluations, skip `tools/evaluate.sh`, remove `--with-witnesses` and skip the final three-log audit. Look for the kernel audit success message in the new physics log. The default invocation of `tools/audit.py` always reads the bundled records.
+To check only the generic physics, skip the evaluation script and omit `--with-witnesses` and the final three-log audit. This does not check concrete upper bounds.
 
 The extension build verifies 156 upstream Lean source files, the Lake configuration and the toolchain. It compiles the extension in a fresh directory under `.lake/overlay` using symbolic links to built dependencies. It checks all 58 extension modules, including the two-sided rate and the generic packet construction, before adding the evaluation modules to the import path. The numerical phase checks the triangle in isolation, the mobile witness in isolation, then the combined finite-size statements.
 
-The recorded run used Lean 4.24.0, commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The disposable upstream build used source archives at the revisions in the release lock file, including Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`, and the Mathlib build cache. Lake warned that a repository dependency was supplied as a local path. The upstream Lean sources matched the pinned hashes. The Git setup above avoids the local path override.
+The historical v0.1.0 run used Lean 4.24.0, commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`. The disposable upstream build used source archives at the revisions in the release lock file, including Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`, and the Mathlib build cache. Lake warned that a repository dependency was supplied as a local path. The upstream Lean sources matched the pinned hashes. The Git setup above avoids the local path override.
 
 ### Regenerate the embedded data
 
@@ -185,4 +178,4 @@ The proposed displacement constants are generated from the saved command-line ou
 
 ## Verification records
 
-The recorded run is in `records/v3/replay.log`, `records/v3/columns.log` and `records/v3/full-physics.log`. The first reuses cached literal batches and repeats the executable, axiom and byte checks. The second reruns both certificate computations on each input. The third recompiles the complete physics extension in a fresh directory against the pinned built dependencies. `records/v3/rate.log` records an earlier isolated build through the two-sided theorem. The independent bond-table regression was repeated for both sizes in `records/v3/regression.log`. The original per-batch reductions and independent regression are retained in `records/kernel-*.log` and `records/regression.log`. The previous checkpoint logs remain under `records/v2`. The repository excludes object files, third-party dependency trees and the Lean distribution.
+The files under `records/v3` were produced by the earlier v0.1.0 source. The component reports under `research/logs` and [the current status](KERNEL.md) refer to this development snapshot.

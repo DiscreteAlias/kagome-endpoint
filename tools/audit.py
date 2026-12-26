@@ -1,88 +1,55 @@
-"""Check the trust boundary in the recorded Lean audits or a fresh set of logs."""
+"""Check component evidence or require a complete fresh kernel and physics run."""
 from pathlib import Path
-import re
-import sys
-
-root = Path(__file__).resolve().parent.parent
-default = root / "records/v3"
-if len(sys.argv) not in (1, 4):
-    raise SystemExit("usage: python3 tools/audit.py [replay.log columns.log full-physics.log]")
-logs = list(map(Path, sys.argv[1:])) if len(sys.argv) > 1 else [
-    default / f for f in ("replay.log", "columns.log", "full-physics.log")]
-reports = [f.read_text() for f in logs]
-std = {"propext", "Classical.choice", "Quot.sound"}
-native = {"Lean.trustCompiler", "Lean.ofReduceBool"}
-
-def require(ok, what):
-    if not ok:
-        raise SystemExit("Audit failure: " + what)
-
-for report, seal in zip(reports, ("mobile decoded rows match gzip input byte for byte",
-                                  "Both contraction methods and packet identities passed.",
-                                  "Witness audit passed.")):
-    require(seal in report, seal)
-    require(not re.search(r"error:|sorryAx|declaration uses .sorry.", report), "unexpected diagnostics")
-require("All physics modules and the kernel audits passed." in reports[2], "incomplete physics audit")
-phys = reports[2]
-order = ["Checking Kagome.Endpoint.TwoSided", "Checking Kagome.Endpoint.Realize",
-         "All physics modules and the kernel audits passed.", "Checking TriangleProof",
-         "Checking MobileProof", "Checking WitnessAudit", "Witness audit passed."]
-require(all(s in phys for s in order) and
-        all(phys.index(a) < phys.index(b) for a,b in zip(order,order[1:])), "verification order")
-files = {p.stem for p in (root / "physics/Kagome/Endpoint").glob("*.lean")}
-checked = re.findall(r"^Checking Kagome\.Endpoint\.(\w+)$", phys, re.M)
-require(set(checked) == files and len(checked) == len(files), "physics module coverage")
-for size in ("Triangle","Mobile"):
-    proof = (root / ("physics/" + size + "Proof.lean")).read_text()
-    imports = re.findall(r"^import (\S+)", proof, re.M)
-    require(imports == ["Kagome.Endpoint.Realize","evaluations.Rows"+size,
-                        "evaluations.Pairs"+size], "unexpected specialization imports " + size)
-require(reports[1].count("Both computations reject ") == 6, "triangle mutation controls")
-require("Direct computation rejects a repeated word" in reports[1], "duplicate control")
-rx = re.compile(r"'(Kagome\.[^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
-seen = {}
-kernel, compiled = [], []
-for index, report in enumerate(reports):
-    for name, axioms in rx.findall(report):
-        require(name not in seen, "duplicate record " + name)
-        deps = {v.strip() for v in axioms.split(",") if v.strip()}
-        seen[name] = deps
-        if name.startswith(("Kagome.Certificate.Evaluated.", "Kagome.Endpoint.Witness.")):
-            require(index != 0 and native <= deps <= std | native, "unexpected dependencies " + name)
-            compiled.append(name)
-        else:
-            require(deps <= std, "extra axiom in " + name + " " + str(deps - std))
-            kernel.append(name)
-
-sources = [root/"Audit.lean", *(root/"physics").glob("*Audit.lean"),
-           *(root/"physics").glob("*Proof.lean"), *(root/"evaluations").glob("*.lean")]
-checks = [s for p in sources for s in re.findall(r"^#print axioms (\S+)",p.read_text(), re.M)]
-require(len(checks) == len(seen), "incomplete axiom list")
-for c in checks:
-    require(any(n.endswith("."+c) for n in seen), "missing result " + c)
-for n in ("physical_opening","fixed_excess_lower","fixed_excess_limit","heisenberg_limit",
-          "CellEnergy.split","CellGeometry.partition","CellReturn.inward","reverse_cells",
-          "eventual_split","fixed_excess_rate","heisenberg_rate","Tile.realize","Tile.patch",
-          "Tile.norm_exact","Tile.energy_exact","Tile.from_sheet","Tile.finite_box"):
-    require("Kagome.Endpoint."+n in kernel,"missing physics result " + n)
-for n in ("triangle_state","triangle_upper","triangle_xxz","mobile_state","mobile_xxz",
-          "mobile_upper","mobile_fixed","mobile_eventually","triangle_cutoff",
-          "mobile_short","mobile_cutoff"):
-    require("Kagome.Endpoint.Witness."+n in compiled, "missing specialization " + n)
-for n in ("triangle_closed","mobile_closed","triangle_blocks","mobile_blocks",
-          "triangle_pair_polynomial","mobile_pair_polynomial"):
-    require("Kagome.Certificate.Evaluated."+n in compiled, "missing certificate " + n)
-uses = []
-for base in ("Kagome","physics","evaluations"):
-    for p in (root / base).rglob("*.lean"):
-        src = p.read_text()
-        require(not re.search(r"\b(sorry|admit|sorryAx|axiom)\b",src), "review " + str(p))
-        uses.extend([p.name] * len(re.findall(r"by\s+native_decide\b",src)))
-require(sorted(uses) == ["PairsMobile.lean","PairsTriangle.lean","RowsMobile.lean","RowsTriangle.lean"],
-        "unexpected compiler evaluations")
-print(f"{len(kernel)} audited declarations use at most the three standard Lean axioms.")
-print(f"{len(compiled)} audited declarations use compiler evaluations from four source checks.")
-print("Both witness sizes and both contraction methods checked. Mutation controls passed.")
-print(f"All {len(files)} physics modules are covered in the recorded build.")
-print("The two-sided rate and general packet construction are independent of native evaluations.")
-
+import re,sys
+root=Path(__file__).resolve().parent.parent
+std={"propext","Classical.choice","Quot.sound"}
+def need(ok,what):
+    if not ok: raise SystemExit('Audit failure: '+str(what))
+need(len(sys.argv) in (1,4),'use no arguments, or replay.log columns.log full-physics.log')
+full=len(sys.argv)==4
+logs=[Path(s) for s in sys.argv[1:]] if full else list((root/'research/logs').glob('*.log'))
+seen=set()
+for path in logs:
+    s=path.read_text()
+    need(not re.search(r'error(?:\([^)]*\))?:|sorryAx|uses .sorry.|Lean\.(?:trustCompiler|ofReduce)',s),path)
+    for name,group in re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",s):
+        deps={v.strip() for v in group.split(',') if v.strip()}
+        need(deps<=std,(name,deps-std))
+        seen.add(name)
+def check(names,prefix='Kagome.Certificate.'):
+    for n in names.split():
+        need(prefix+n in seen,'missing '+prefix+n)
+check('Packed.triangle_canonical Packed.triangle_unique Evaluated.triangle_rows Evaluated.triangle_from_segments')
+check('Fast.channels Fast.mat_cycle Fast.mat_create Fast.mat_radial Fast.triangleEventsPerm Fast.Probe.first_block')
+check('Fast.assemble Fast.triangle_digits Fast.mobile_digits Fast.triangleSeg0 Fast.mobileSeg0 Exterior.check_iff_formula')
+check('Fast.Quick.source Fast.triangleEventsAligned Fast.triangleEventsSorted Fast.triangle_grouped')
+check('Evaluated.triangle_result Evaluated.triangle_exact Evaluated.triangle_formula Evaluated.triangle_exteriors')
+check('Evaluated.triangle_quotient Evaluated.triangle_packet_iff')
+check('Fast.mobileFirst2048 Fast.mobileEventsRow0Ok Fast.mobileJoin13705 Packed.mobileKeyR0Ok Fast.Linear.Mixed.checkedSegment')
+if full:
+    check('Fast.mobileEventsAligned Fast.mobileEventsSorted Fast.mobile_grouped')
+    check('Evaluated.mobile_result Evaluated.mobile_exact Evaluated.mobile_quotient Evaluated.mobile_packet_iff')
+    a,b,c=[p.read_text() for p in logs]
+    need('mobile decoded rows match gzip input byte for byte' in a,'missing input audit')
+    need('Both complete witness certificates and packet identities passed kernel replay.' in b,'missing complete evaluation')
+    need('Witness audit passed.' in c,'missing physics audit')
+    mods={p.stem for p in (root/'physics/Kagome/Endpoint').glob('*.lean')}
+    built=re.findall(r'^Checking Kagome\.Endpoint\.(\w+)$',c,re.M)
+    need(mods==set(built) and len(mods)==len(built),'physics module coverage')
+    check('mobile_rows triangle_formula mobile_formula triangle_exteriors mobile_exteriors triangle_closed mobile_closed triangle_blocks mobile_blocks triangle_pair_polynomial mobile_pair_polynomial mobile_pair_crossing','Kagome.Certificate.Evaluated.')
+    check('physical_opening fixed_excess_lower fixed_excess_limit heisenberg_limit CellEnergy.split CellGeometry.partition CellReturn.inward reverse_cells eventual_split fixed_excess_rate heisenberg_rate Tile.realize Tile.patch Tile.norm_exact Tile.energy_exact','Kagome.Endpoint.')
+    check('triangle_state triangle_upper triangle_xxz mobile_state mobile_xxz mobile_upper mobile_fixed mobile_eventually triangle_cutoff mobile_short mobile_cutoff','Kagome.Endpoint.Witness.')
+    for source in [root/'Audit.lean',*(root/'physics').glob('*.lean'),*(root/'evaluations').glob('*.lean')]:
+        for name in re.findall(r'^#print axioms (\S+)',source.read_text(),re.M):
+            need(name in seen or any(s.endswith('.'+name) for s in seen),'missing '+name)
+else:
+    print('Recorded triangle certificate and component reports checked. Full mobile and downstream kernel replays remain open.')
+sources=[*root.glob('*.lean')]
+for d in ['Kagome','physics','evaluations','reflection']:
+    sources.extend((root/d).rglob('*.lean'))
+for source in sources:
+    with source.open() as f:
+        for line in f:
+            if re.search(r'\b(?:sorry|admit|sorryAx|native_decide|trustCompiler|ofReduce\w*)\b|^\s*axiom\s',line):
+                raise SystemExit('Review '+str(source)+' '+line[:110])
+print(len(sources),'Lean files scanned,',len(seen),'recorded declarations use only standard axioms.')

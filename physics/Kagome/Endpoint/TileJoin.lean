@@ -18,11 +18,11 @@ def kineticFace (w v : List Token) (z : Pos) (i : Fin 6) : ℤ :=
 def densityFace (w v : List Token) (z : Pos) (i : Fin 6) : ℤ :=
   ringP w v z i + radialD w v z i
 
-theorem join_h (h : Closed s)
+theorem join_h (h : ExactColumns s)
     (ha : Fits C (Replay.decoded s.tree) a) (hb : Fits C (Replay.decoded s.tree) b) :
     (6:ℤ)^C.card * (Local.blockColumns s.tree (b.minus a)).h =
       6^6 * rowPairs (Replay.decoded s.tree) a b (totalPair C kineticFace) := by
-  obtain ⟨_,p⟩ := h.table
+  have p := h.table
   change 6^C.card * (Local.blockKinetic (Replay.decoded s.tree) (b.minus a) +
       (Local.blockColumns s.tree (b.minus a)).bridgeDiagonal +
       Local.blockHopping (Replay.decoded s.tree) (b.minus a)) = _
@@ -32,11 +32,11 @@ theorem join_h (h : Closed s)
   funext w v
   simp only [totalPair,kineticFace,mul_add,sum_add_distrib]
 
-theorem join_p (h : Closed s)
+theorem join_p (h : ExactColumns s)
     (ha : Fits C (Replay.decoded s.tree) a) (hb : Fits C (Replay.decoded s.tree) b) :
     (6:ℤ)^C.card * (Local.blockColumns s.tree (b.minus a)).p =
       6^6 * rowPairs (Replay.decoded s.tree) a b (totalPair C densityFace) := by
-  obtain ⟨_,p⟩ := h.table
+  have p := h.table
   change 6^C.card * ((Local.blockColumns s.tree (b.minus a)).ringDensity +
       Local.blockDensity (Replay.decoded s.tree) (b.minus a)) = _
   rw [mul_add,ringP_sum h ha hb,density_sum p.valid ha hb,← mul_add,RowSum.plus_pairs]

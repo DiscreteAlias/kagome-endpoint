@@ -36,7 +36,7 @@ abbrev chart (s : Sheet) (k : ℕ) := domain (rows s) k
 abbrev rim (s : Sheet) (k : ℕ) := edges (rows s) k
 def physical (s : Sheet) (k : ℕ) := packet (chart s k) (rows s) k
 
-theorem norm_exact (h : Closed s) (k : ℕ) :
+theorem norm_exact (h : ExactColumns s) (k : ℕ) :
     weightD (support (chart s k) (rim s k)) (physical s k) =
       scale (chart s k) * (k:ℝ) * k * rowNorm s.tree := by
   have hx : localBra (support (chart s k) (rim s k)) (physical s k) (physical s k) =

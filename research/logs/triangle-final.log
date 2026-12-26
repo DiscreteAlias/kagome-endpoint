@@ -1,0 +1,2 @@
+'Kagome.Certificate.Packed.triangle_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Packed.triangle_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

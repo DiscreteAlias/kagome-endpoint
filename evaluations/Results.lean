@@ -1,3 +1,4 @@
+import Kagome.Certificate.DiagonalResult
 import Kagome.Certificate.PacketPairs
 import Kagome.Certificate.LocalElements
 import evaluations.RowsTriangle
@@ -7,17 +8,17 @@ import evaluations.PairsMobile
 
 /-!
 Assemble both evaluations and specialize the packet theorem.
-The four finite computations are the sole uses of native_decide.
+All four data-dependent proofs use kernel reductions.
 -/
 set_option autoImplicit false
 namespace Kagome.Certificate.Evaluated
 open Packet
 
-theorem triangle_closed : Closed small :=
-  close small_agreement Exterior.triangle_support triangle_direct triangle_exteriors
+theorem triangle_closed : ExactColumns small :=
+  triangle_result.2.2
 
-theorem mobile_closed : Closed large :=
-  close large_agreement Exterior.mobile_support mobile_direct mobile_exteriors
+theorem mobile_closed : ExactColumns large :=
+  mobile_result.2.2
 
 /-- At every displacement, the three remaining columns are the literal
 sums of local triangle blocks, with both orientations of every hop. -/
@@ -57,7 +58,7 @@ def three (t : Packed.Tree) (zs : List Pos) : Int × Int × Int :=
   let ds := evaluated t zs
   (total Columns.ringKinetic ds, total Columns.radialHopping ds, total Columns.radialDensity ds)
 
-private theorem recover_three {s : Sheet} (h : Closed s) :
+private theorem recover_three {s : Sheet} (h : ExactColumns s) :
     three s.tree (Exterior.support s.entries) =
       (total Columns.ringKinetic s.entries, total Columns.radialHopping s.entries,
        total Columns.radialDensity s.entries) := by

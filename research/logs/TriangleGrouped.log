@@ -1,0 +1,1 @@
+'Kagome.Certificate.Fast.triangle_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]

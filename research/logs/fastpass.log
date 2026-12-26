@@ -1,0 +1,3 @@
+'Kagome.Certificate.Fast.mat_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.mat_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.mat_radial' depends on axioms: [propext, Classical.choice, Quot.sound]

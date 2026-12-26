@@ -1,3 +1,4 @@
+import Kagome.Certificate.DiagonalResult
 import Kagome.Endpoint.Results
 import Kagome.Certificate.LocalClosed
 import Kagome.Certificate.PacketPairs
@@ -26,7 +27,7 @@ def rowPrice (t : Tree) (Δ : ℝ) (k : ℕ) : ℝ :=
 
 variable {s : Sheet} {k : ℕ}
 
-theorem blocks_packet (h : Closed s) (f : Columns → ℤ) (hf : f {} = 0) (n : ℕ) :
+theorem blocks_packet (h : ExactColumns s) (f : Columns → ℤ) (hf : f {} = 0) (n : ℕ) :
     blocks f n s.tree = translatedSum f n s.entries := by
   unfold blocks
   simp only [Local.blockColumns_eq]
@@ -35,7 +36,7 @@ theorem blocks_packet (h : Closed s) (f : Columns → ℤ) (hf : f {} = 0) (n : 
 theorem rowNorm_eq (s : Sheet) : rowNorm s.tree = s.D :=
   (treeSpec s.tree).2.1.symm
 
-theorem rowPrice_eq (h : Closed s) (Δ : ℝ) (n : ℕ) :
+theorem rowPrice_eq (h : ExactColumns s) (Δ : ℝ) (n : ℕ) :
     rowPrice s.tree Δ n = packetPrice s Δ n := by
   unfold rowPrice
   rw [rowNorm_eq s,blocks_packet h Columns.h rfl,blocks_packet h Columns.p rfl]
@@ -57,7 +58,7 @@ structure RowRealization (t : Tree) (n : ℕ) where
   hopping : 2 * unscaled C S p 0 = scale * blocks Columns.h n t
   density : 2 * (unscaled C S p 1 - unscaled C S p 0) = scale * blocks Columns.p n t
 
-def RowRealization.packet (r : RowRealization s.tree k) (h : Closed s) :
+def RowRealization.packet (r : RowRealization s.tree k) (h : ExactColumns s) :
     PacketRealization s k where
   C := r.C
   S := r.S
@@ -72,7 +73,7 @@ def RowRealization.packet (r : RowRealization s.tree k) (h : Closed s) :
   hopping := by rw [r.hopping,blocks_packet h Columns.h rfl]
   density := by rw [r.density,blocks_packet h Columns.p rfl]
 
-theorem upper_from_rows (h : Closed s) (hd : 0 < s.D) {Δ : ℝ} (d : -(1/2) ≤ Δ)
+theorem upper_from_rows (h : ExactColumns s) (hd : 0 < s.D) {Δ : ℝ} (d : -(1/2) ≤ Δ)
     (states : ∀ᶠ k in atTop, Nonempty (RowRealization s.tree k)) :
     bulkWidth Δ ≤ ε 1 Δ ∧ ε 1 Δ ≤ price s Δ :=
   upper_from_packets d hd (states.mono fun _ r => r.map (fun a => a.packet h))

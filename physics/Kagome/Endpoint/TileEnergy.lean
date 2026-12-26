@@ -65,7 +65,7 @@ theorem sumD_vector (ha : bridges w ⊆ B) (hb : bridges v ⊆ B) :
   intro z hz
   exact sum_congr rfl fun i _ => pairD_vector hz ha hb i
 
-theorem kinetic_exact (h : Closed s) (k : ℕ) :
+theorem kinetic_exact (h : ExactColumns s) (k : ℕ) :
     (sumSides (chart s k) (rim s k) pairK (physical s k) (physical s k)).re =
       scale (chart s k) * blocks Columns.h k s.tree := by
   have hx : sumSides (chart s k) (rim s k) pairK (physical s k) (physical s k) =
@@ -78,7 +78,7 @@ theorem kinetic_exact (h : Closed s) (k : ℕ) :
     (totalPair (chart s k) kineticFace)
     (fun _ ha _ hb => join_h h (domain_fits _ ha) (domain_fits _ hb))
 
-theorem density_exact (h : Closed s) (k : ℕ) :
+theorem density_exact (h : ExactColumns s) (k : ℕ) :
     (sumSides (chart s k) (rim s k) pairD (physical s k) (physical s k)).re =
       scale (chart s k) * blocks Columns.p k s.tree := by
   have hx : sumSides (chart s k) (rim s k) pairD (physical s k) (physical s k) =
@@ -91,7 +91,7 @@ theorem density_exact (h : Closed s) (k : ℕ) :
     (totalPair (chart s k) densityFace)
     (fun _ ha _ hb => join_p h (domain_fits _ ha) (domain_fits _ hb))
 
-theorem energy_exact (h : Closed s) (k : ℕ) (Δ : ℝ) :
+theorem energy_exact (h : ExactColumns s) (k : ℕ) (Δ : ℝ) :
     2 * unscaled (centres (chart s k)) (support (chart s k) (rim s k)) (physical s k) Δ =
       scale (chart s k) * (blocks Columns.h k s.tree + Δ * blocks Columns.p k s.tree) := by
   have sec := packet_sector (canonical h) k

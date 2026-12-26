@@ -1,0 +1,4 @@
+Seams: 225 arrays, 335 exterior aliases, unguarded control detected
+Slices: 20 configurations, k=769, mean=227182/295+Delta*373/295, controls detected
+Packing: 612838 positive-excess lists, maximal overshoot and duplicates included
+Tail: last failing compatible side=549885; C >= 125041055206512548163634804183972897; size premise forces L >= 228177108041081292269406576978048

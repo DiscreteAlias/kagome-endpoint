@@ -1,0 +1,5 @@
+Matched all 93 triangle batch sources and recorded coverage of 10,026 rows, 40,390 events and 626,446 ordered pairs.
+Triangle 10026 embedded rows matched 40390 events
+66 randomized duplicate-rich routes matched, overlap and out-of-bounds controls detected
+triangle three columns match across 7 displacements, with zero omitted mass
+triangle 40390 events agree with sorted destination and trailing padding

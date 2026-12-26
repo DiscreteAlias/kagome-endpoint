@@ -1,0 +1,254 @@
+name: Kernel certificates and physical bounds
+on:
+  push:
+    branches: ['verification/mobile-kernel']
+    paths: ['.github/workflows/kernel.yml', 'tools/**', 'physics/**', 'Kagome/**', 'reflection/**', 'evaluations/**', 'lean-toolchain', 'data/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      KERNEL_JOBS: '3'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash tools/ci-lean.sh
+      - name: Verify prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          python3 -B -u tools/parallel.py prepare
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: prepare
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            prepare.tar.zst
+
+  upstream:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      KERNEL_JOBS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash tools/ci-lean.sh
+      - name: Verify upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          python3 -B -u tools/bootstrap_physics.py .lake/plateau 2>&1 | tee upstream.log
+          tar --use-compress-program="zstd -3 -T2" -cf upstream.tar.zst .lake/plateau/lean
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: upstream
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            upstream.tar.zst
+            upstream.log
+
+  rows:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      KERNEL_JOBS: '4'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash tools/ci-lean.sh
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'prepare'
+          merge-multiple: true
+      - name: Verify rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          for file in *.tar.zst; do tar --zstd -xf "$file" && rm "$file"; done
+          python3 -B -u tools/parallel.py rows-${{ matrix.part }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: rows-${{ matrix.part }}
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            rows-${{ matrix.part }}.tar.zst
+
+  bridge:
+    needs: rows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      KERNEL_JOBS: '3'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash tools/ci-lean.sh
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'prepare'
+          merge-multiple: true
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'rows-*'
+          merge-multiple: true
+      - name: Verify bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          for file in *.tar.zst; do tar --zstd -xf "$file" && rm "$file"; done
+          python3 -B -u tools/parallel.py bridge
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: bridge
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            bridge.tar.zst
+
+  pairs:
+    needs: bridge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      KERNEL_JOBS: '4'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash tools/ci-lean.sh
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'bridge'
+          merge-multiple: true
+      - name: Verify pairs
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          for file in *.tar.zst; do tar --zstd -xf "$file" && rm "$file"; done
+          python3 -B -u tools/parallel.py pairs-${{ matrix.part }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: pairs-${{ matrix.part }}
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            pairs-${{ matrix.part }}.tar.zst
+
+  join:
+    needs: pairs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      KERNEL_JOBS: '2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash tools/ci-lean.sh
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'bridge'
+          merge-multiple: true
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'pairs-*'
+          merge-multiple: true
+      - name: Verify join
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          for file in *.tar.zst; do tar --zstd -xf "$file" && rm "$file"; done
+          python3 -B -u tools/parallel.py join
+          bash tools/compare.sh 2>&1 | tee replay.log
+          cp .lake/parallel/FinalCheck.log FinalCheck.log
+          cp .lake/parallel/plan.json plan.json
+          tar --zstd -cf receipts.tar.zst .lake/parallel/reports
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: proof-ledger
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            receipts.tar.zst
+            plan.json
+            FinalCheck.log
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: join
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            join.tar.zst
+            columns.log
+            replay.log
+            FinalCheck.log
+
+  physics:
+    needs: [upstream, join]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      KERNEL_JOBS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash tools/ci-lean.sh
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'upstream'
+          merge-multiple: true
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: 'join'
+          merge-multiple: true
+      - name: Verify physics
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          for file in *.tar.zst; do tar --zstd -xf "$file" && rm "$file"; done
+          python3 -B -u tools/physics.py .lake/plateau/lean --with-witnesses 2>&1 | tee full-physics.log
+          python3 -B tools/audit.py replay.log columns.log full-physics.log
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: physics-audit
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            *.log

@@ -1,0 +1,14 @@
+Dependency order checked for 446 generated modules.
+Matched 16 complete rows.
+Matched 32 complete rows.
+Matched 48 complete rows.
+Matched 64 complete rows.
+Source order and all 600,000 embedded trial rows matched. Added 127 zero blocks.
+Matched all 64 column strips from mobileEventsSrc to mobileEventsMiddleA.
+Destination is sorted. Checked 4,009,738 events and 184,566 trailing zeros.
+Matched all 64 column strips from mobileEventsDst to mobileEventsMiddleB.
+Matched 192 networks, 638,976 expanded masks, 43,293,764 lane swaps and 4,194,304 destination lanes.
+
+real	3m43.007s
+user	2m46.622s
+sys	0m15.711s

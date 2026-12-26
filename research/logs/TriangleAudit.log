@@ -1,0 +1,18 @@
+'Kagome.Certificate.Evaluated.triangle_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.Quick.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.triangleEventsAligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.triangleEventsPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.triangleEventsSorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.Linear.checkedSegment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.triangle_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_exteriors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Evaluated.triangle_packet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kagome.Certificate.Evaluated.triangle_exact : ExactColumns { tree := Packed.triangle, entries := Shifts.triangle }
+Kagome.Certificate.Evaluated.triangle_quotient :
+  Evaluated.FiniteQuotient Packed.triangle Shifts.triangle 10026 1166637505392 444281162 2700549781 1 6
+Kagome.Certificate.Evaluated.triangle_packet_iff {n : Nat} (hn : 1 ≤ n) :
+  6 * fromPairs Packet.heisenberg n Packed.triangle < 2 * 1166637505392 * ↑n * ↑n ↔ 388 ≤ n

@@ -1,3 +1,4 @@
+import Kagome.Certificate.Sheet
 import Kagome.Certificate.Readback
 import Kagome.Certificate.Data.Triangle
 import Kagome.Certificate.Data.Mobile
@@ -12,10 +13,6 @@ or prove, equality with a matrix element in the physical spin space.
 set_option autoImplicit false
 namespace Kagome.Certificate
 open Packet
-
-structure Sheet where
-  tree : Packed.Tree
-  entries : List (Pos × Columns)
 
 def small : Sheet := ⟨Packed.triangle, Shifts.triangle⟩
 def large : Sheet := ⟨Packed.mobile, Shifts.mobile⟩

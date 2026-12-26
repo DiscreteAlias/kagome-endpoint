@@ -129,7 +129,7 @@ def main():
     parser.add_argument("--staged", action="store_true",
                         help="also compare the Git index with the release manifest")
     args = parser.parse_args()
-    for tool in ("check_files.py", "audit.py"):
+    for tool in ("check_files.py", "check_triangle_batches.py", "audit.py"):
         subprocess.run([sys.executable, "-B", "tools/" + tool], cwd=ROOT, check=True)
     if args.staged:
         staged_files()

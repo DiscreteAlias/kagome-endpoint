@@ -40,7 +40,7 @@ for p in (up/lib).iterdir():
         (dest/p.name).symlink_to(p,target_is_directory=p.is_dir())
 for n in ('Certificate','Fixed'):
     (dest/n).symlink_to(root/lib/n,target_is_directory=True)
-env['LEAN_PATH']=os.pathsep.join([str(stage)]+deps)
+env['LEAN_PATH']=os.pathsep.join([str(stage),str(root/lib.parent)]+deps)
 modules=['Rate','Stitch','Physical','Density','Embed','Localization','Convergence','Bounds','Periodic','Results',
          'LocalSpinMap','Opening','LocalSpinGram','LocalSpin','LocalSpinBudgets',
          'OpeningWinners','LocalSpinOpening','OpeningOffsets','OpeningTests',
@@ -67,7 +67,7 @@ if with_witnesses:
     if not (evaluated/'Results.olean').is_file():
         raise SystemExit('First run bash tools/evaluate.sh for the optional witness audit.')
     (stage/'evaluations').symlink_to(evaluated,target_is_directory=True)
-    print('Checking the separate compiler-assisted numerical theorems.',flush=True)
+    print('Checking the separate kernel-checked numerical theorems.',flush=True)
     for audit in ('TriangleProof','MobileProof','WitnessAudit'):
         print('Checking '+audit,flush=True)
         run(['lean',audit+'.lean'],root/'physics',env)

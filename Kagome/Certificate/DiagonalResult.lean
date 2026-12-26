@@ -18,11 +18,6 @@ theorem mobile_columns :
     (mobile.rows.map ringTerm).sum = 620090189286348 :=
   mobile_checked.columns mobile_legal (by decide +kernel) (by decide +kernel) mobile_diag
 
-def Sheet.diagonalAgreement (s : Sheet) : Prop :=
-    ((s.tree.rows.map bridgeTerm).sum : Int) = total Columns.bridgeDiagonal s.entries ∧
-    ((s.tree.rows.map ringTerm).sum : Int) = total Columns.ringDensity s.entries ∧
-    (∀ e ∈ s.entries, e.1 ≠ Pos.origin → e.2.bridgeDiagonal = 0 ∧ e.2.ringDensity = 0)
-
 theorem small_agreement : small.diagonalAgreement := by
   unfold Sheet.diagonalAgreement small
   dsimp only

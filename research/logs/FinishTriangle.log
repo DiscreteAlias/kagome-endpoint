@@ -1,0 +1,1 @@
+'Kagome.Certificate.Evaluated.triangle_from_segments' depends on axioms: [propext, Classical.choice, Quot.sound]

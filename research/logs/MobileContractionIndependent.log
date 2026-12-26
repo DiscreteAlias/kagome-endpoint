@@ -1,0 +1,10 @@
+Destination is sorted. Checked 4,009,738 events and 184,566 trailing zeros.
+Verified 2,048 segment totals and 9,181,611 ordered pairs.
+Verified 4,096 segment totals and 16,160,678 ordered pairs.
+Verified 6,144 segment totals and 21,025,962 ordered pairs.
+Verified 8,192 segment totals and 25,196,353 ordered pairs.
+Verified 10,240 segment totals and 29,556,239 ordered pairs.
+Verified 12,288 segment totals and 32,378,670 ordered pairs.
+Verified 14,336 segment totals and 35,088,486 ordered pairs.
+Matched 15,663 segments, 15,662 joins, 1,730,612 groups and 36,172,124 ordered pairs.
+Computed packed total equals mobileExpected. The omitted-support digit is zero.

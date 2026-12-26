@@ -1,0 +1,2 @@
+'Kagome.Certificate.Fast.triangleEventsPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.triangleEvents_of_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]

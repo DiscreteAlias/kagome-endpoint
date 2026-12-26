@@ -3,16 +3,16 @@ import evaluations.RowsMobile
 import evaluations.PairsMobile
 
 /-! The 600,000-row proof. Each physical state is defined directly on spin
-configurations, including all exterior bonds. The only native computations
-used here are the two finite checks of the mobile coefficients. -/
+configurations, including all exterior bonds. Both row invariants and
+pair sums are supplied by the finite kernel certificates. -/
 set_option autoImplicit false
 set_option synthInstance.maxSize 1024
 noncomputable section
 namespace Kagome.Endpoint.Witness
 open Variational Certificate Certificate.Evaluated Filter Topology
 
-theorem large_verified : Closed large :=
-  close large_agreement Exterior.mobile_support mobile_direct mobile_exteriors
+theorem large_verified : ExactColumns large :=
+  mobile_result.2.2
 
 def mobile_state (k : ℕ) : RowRealization Packed.mobile k :=
   Tile.realize large_verified k

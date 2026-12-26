@@ -1,0 +1,5 @@
+'Kagome.Certificate.Fast.mobileFirst2048' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Packed.mobileKeyR0Ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.mobileEventsRow0Ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.mobileJoin13705' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Fast.Linear.Mixed.checkedSegment' depends on axioms: [propext, Classical.choice, Quot.sound]

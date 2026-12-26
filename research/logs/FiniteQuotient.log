@@ -1,0 +1,2 @@
+'Kagome.Certificate.Evaluated.triangle_exact_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kagome.Certificate.Evaluated.mobile_exact_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]

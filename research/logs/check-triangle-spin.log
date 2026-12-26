@@ -1,0 +1,12 @@
+PASS torus geometry and basis
+PASS side 0 norm 4680 twice cost coefficients 30288 4968
+PASS side 1 norm 4680 twice cost coefficients 30044 6574
+PASS side 2 norm 4680 twice cost coefficients 29684 8662
+PASS side 3 norm 4680 twice cost coefficients 30144 9000
+PASS side 4 norm 4680 twice cost coefficients 30912 6862
+PASS side 5 norm 4680 twice cost coefficients 30696 4918
+Checking triangle
+Rows, norm, sorted chart bounds 10026 1166637505392 [(-2, 2), (-1, 2)]
+Matched 7 displacements. H=294879902976, P=88979020992, U(1)=444281162/2700549781
+k=388, L=1185, strict slack=49369289/304913674673148, previous excess=1454204701/269639093433726
+PASS triangle

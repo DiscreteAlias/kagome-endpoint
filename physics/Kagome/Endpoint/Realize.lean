@@ -13,7 +13,7 @@ open Certificate RingGeometry Variational Filter Topology
 namespace Tile
 variable {s : Sheet}
 
-def realize (h : Closed s) (k : ℕ) : RowRealization s.tree k where
+def realize (h : ExactColumns s) (k : ℕ) : RowRealization s.tree k where
   C := centres (chart s k)
   S := support (chart s k) (rim s k)
   p := physical s k
@@ -32,19 +32,19 @@ def realize (h : Closed s) (k : ℕ) : RowRealization s.tree k where
     rw [zero_mul,add_zero] at zero
     rw [mul_sub,one,zero,add_sub_cancel_left]
 
-def realize_sheet (h : Closed s) (k : ℕ) : PacketRealization s k :=
+def realize_sheet (h : ExactColumns s) (k : ℕ) : PacketRealization s k :=
   (realize h k).packet h
 
-def patch (h : Closed s) (hd : 0 < s.D) {k : ℕ} (hk : 0 < k) (Δ : ℝ) :
+def patch (h : ExactColumns s) (hd : 0 < s.D) {k : ℕ} (hk : 0 < k) (Δ : ℝ) :
     Patch 1 Δ (packetPrice s Δ k) :=
   (realize_sheet h k).patch hd hk Δ
 
-theorem from_sheet (h : Closed s) (hd : 0 < s.D) {Δ : ℝ} (hΔ : -(1/2) ≤ Δ) :
+theorem from_sheet (h : ExactColumns s) (hd : 0 < s.D) {Δ : ℝ} (hΔ : -(1/2) ≤ Δ) :
     bulkWidth Δ ≤ ε 1 Δ ∧ ε 1 Δ ≤ price s Δ :=
   upper_from_packets hΔ hd (Eventually.of_forall fun k => ⟨realize_sheet h k⟩)
 
 /-- Every fixed packet fits all sufficiently large compatible tori. -/
-theorem periodic_from_sheet (h : Closed s) (hd : 0 < s.D) {k : ℕ} (hk : 0 < k) (Δ : ℝ) :
+theorem periodic_from_sheet (h : ExactColumns s) (hd : 0 < s.D) {k : ℕ} (hk : 0 < k) (Δ : ℝ) :
     ∀ᶠ n in atTop, packetPrice s Δ k ∈ periodic n 1 Δ :=
   (patch h hd hk Δ).eventually_periodic
 

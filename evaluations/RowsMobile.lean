@@ -1,10 +1,13 @@
-import Kagome.Certificate.Replay
-import Kagome.Certificate.Data.Mobile
-import Kagome.Certificate.ShiftData
+import Kagome.Certificate.RowFacts
+import Kagome.Certificate.CanonicalMobileUnique
 
-set_option Elab.async false
+/-! Exact properties consumed by the physical proof. The direct executable
+is checked separately as a regression test. -/
+set_option autoImplicit false
 namespace Kagome.Certificate.Evaluated
-theorem mobile_direct :
-    Replay.output Packed.mobile = some Shifts.mobile := by native_decide
-#print axioms mobile_direct
+
+theorem mobile_rows : Replay.RowFacts Packed.mobile Local.sparseTables :=
+  ⟨Local.makeTables_eq, Packed.mobile_canonical, Packed.mobile_unique⟩
+
+#print axioms mobile_rows
 end Kagome.Certificate.Evaluated

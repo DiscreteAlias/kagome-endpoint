@@ -12,8 +12,8 @@ noncomputable section
 namespace Kagome.Endpoint.Witness
 open Variational Certificate Certificate.Evaluated Filter Topology
 
-theorem small_verified : Closed small :=
-  close small_agreement Exterior.triangle_support triangle_direct triangle_exteriors
+theorem small_verified : ExactColumns small :=
+  triangle_result.2.2
 
 def triangle_state (k : ℕ) : RowRealization Packed.triangle k :=
   Tile.realize small_verified k

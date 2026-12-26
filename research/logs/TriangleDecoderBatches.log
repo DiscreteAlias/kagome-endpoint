@@ -1,0 +1,82 @@
+13:13:08 start TriangleSrc00Part0
+13:14:02 PASS TriangleSrc00Part0 rc 0 wall 53.9 cpu 22.6 RSS 757472
+13:14:02 start TriangleSrc00Part1
+13:14:03 start TriangleSrc00Part2
+13:14:39 PASS TriangleSrc00Part2 rc 0 wall 36.0 cpu 15.1 RSS 751220
+13:14:39 start TriangleSrc00Part3
+13:14:44 PASS TriangleSrc00Part1 rc 0 wall 42.0 cpu 17.6 RSS 766132
+13:14:44 start TriangleSrc00Part4
+13:15:21 PASS TriangleSrc00Part3 rc 0 wall 42.4 cpu 14.7 RSS 740144
+13:15:21 start TriangleSrc00Part5
+13:15:39 PASS TriangleSrc00Part4 rc 0 wall 54.4 cpu 20.0 RSS 761336
+13:15:39 start TriangleSrc00Part6
+13:16:25 PASS TriangleSrc00Part5 rc 0 wall 64.2 cpu 23.3 RSS 767992
+13:16:25 start TriangleSrc00Part7
+13:16:28 PASS TriangleSrc00Part6 rc 0 wall 49.4 cpu 18.4 RSS 763596
+13:16:28 start TriangleSrc00Part8
+13:17:10 PASS TriangleSrc00Part7 rc 0 wall 44.8 cpu 22.0 RSS 790900
+13:17:10 start TriangleSrc00Part9
+13:17:13 PASS TriangleSrc00Part8 rc 0 wall 44.5 cpu 21.8 RSS 765684
+13:17:13 start TriangleSrc00Part10
+13:17:54 PASS TriangleSrc00Part9 rc 0 wall 44.1 cpu 26.4 RSS 770016
+13:17:54 start TriangleSrc00Part11
+13:18:00 PASS TriangleSrc00Part10 rc 0 wall 47.6 cpu 28.9 RSS 770292
+13:18:00 start TriangleSrc00Part12
+13:18:26 PASS TriangleSrc00Part11 rc 0 wall 31.9 cpu 18.8 RSS 764548
+13:18:26 start TriangleSrc00Part13
+13:18:45 PASS TriangleSrc00Part12 rc 0 wall 44.2 cpu 26.2 RSS 795268
+13:18:45 start TriangleSrc00Part14
+13:18:56 PASS TriangleSrc00Part13 rc 0 wall 30.3 cpu 17.7 RSS 768136
+13:18:56 start TriangleSrc00Part15
+13:19:09 PASS TriangleSrc00Part14 rc 0 wall 24.1 cpu 16.4 RSS 792120
+13:19:09 start TriangleSrc00Part16
+13:19:32 PASS TriangleSrc00Part15 rc 0 wall 36.0 cpu 17.1 RSS 793032
+13:19:32 start TriangleSrc00Part17
+13:19:48 PASS TriangleSrc00Part16 rc 0 wall 39.5 cpu 21.0 RSS 795156
+13:19:48 start TriangleSrc00Part18
+13:20:07 PASS TriangleSrc00Part17 rc 0 wall 35.0 cpu 16.2 RSS 786156
+13:20:07 start TriangleSrc00Part19
+13:20:25 PASS TriangleSrc00Part18 rc 0 wall 36.7 cpu 21.4 RSS 804460
+13:20:25 start TriangleSrc00Part20
+13:20:52 PASS TriangleSrc00Part19 rc 0 wall 44.5 cpu 21.3 RSS 812860
+13:20:52 start TriangleSrc00Part21
+13:21:11 PASS TriangleSrc00Part20 rc 0 wall 45.9 cpu 25.7 RSS 852980
+13:21:11 start TriangleSrc00Part22
+13:21:20 PASS TriangleSrc00Part21 rc 0 wall 28.3 cpu 18.0 RSS 768640
+13:21:20 start TriangleSrc00Part23
+13:21:36 PASS TriangleSrc00Part22 rc 0 wall 25.6 cpu 16.3 RSS 769092
+13:21:36 start TriangleSrc00Part24
+13:21:48 PASS TriangleSrc00Part23 rc 0 wall 27.6 cpu 16.1 RSS 787516
+13:21:48 start TriangleSrc00Part25
+13:21:59 PASS TriangleSrc00Part24 rc 0 wall 22.3 cpu 15.0 RSS 770772
+13:21:59 start TriangleSrc00Part26
+13:22:10 PASS TriangleSrc00Part25 rc 0 wall 21.9 cpu 16.6 RSS 768504
+13:22:10 start TriangleSrc00Part27
+13:22:46 PASS TriangleSrc00Part26 rc 0 wall 46.9 cpu 26.8 RSS 800904
+13:22:46 start TriangleSrc00Part28
+13:22:48 PASS TriangleSrc00Part27 rc 0 wall 37.9 cpu 21.0 RSS 770340
+13:22:48 start TriangleSrc00Part29
+13:23:19 PASS TriangleSrc00Part28 rc 0 wall 33.3 cpu 20.3 RSS 789032
+13:23:19 start TriangleSrc00Part30
+13:23:26 PASS TriangleSrc00Part29 rc 0 wall 38.4 cpu 21.8 RSS 788820
+13:23:26 start TriangleSrc00Part31
+13:23:56 PASS TriangleSrc00Part30 rc 0 wall 37.5 cpu 20.9 RSS 786572
+13:23:56 start TriangleSrc00Part32
+13:24:03 PASS TriangleSrc00Part31 rc 0 wall 36.6 cpu 19.5 RSS 786488
+13:24:03 start TriangleSrc00Part33
+13:24:27 PASS TriangleSrc00Part33 rc 0 wall 24.8 cpu 17.4 RSS 772820
+13:24:27 start TriangleSrc00Part34
+13:24:29 PASS TriangleSrc00Part32 rc 0 wall 32.9 cpu 19.9 RSS 804456
+13:24:29 start TriangleSrc00Part35
+13:24:52 PASS TriangleSrc00Part35 rc 0 wall 22.6 cpu 17.2 RSS 797176
+13:24:52 start TriangleSrc00Part36
+13:24:56 PASS TriangleSrc00Part34 rc 0 wall 28.6 cpu 20.4 RSS 802372
+13:24:56 start TriangleSrc00Part37
+13:25:23 PASS TriangleSrc00Part36 rc 0 wall 31.2 cpu 24.9 RSS 804916
+13:25:23 start TriangleSrc00Part38
+13:25:25 PASS TriangleSrc00Part37 rc 0 wall 29.0 cpu 24.1 RSS 814020
+13:25:25 start TriangleSrc00Part39
+13:25:34 PASS TriangleSrc00Part39 rc 0 wall 8.9 cpu 7.5 RSS 655800
+13:25:49 PASS TriangleSrc00Part38 rc 0 wall 25.4 cpu 21.9 RSS 839716
+13:25:49 start TriangleSrc00
+13:25:54 PASS TriangleSrc00 rc 0 wall 5.3 cpu 4.0 RSS 608816

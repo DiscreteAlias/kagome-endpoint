@@ -58,9 +58,9 @@ theorem domain_fits (rs : List Row) (ha : a ∈ anchors k) : Fits (domain rs k) 
     (mem_image_of_mem _ (List.mem_toFinset.mpr ht))⟩,
     fun b hb => (domain_internal rs k b (bridge_subset_edges hw hb)).2⟩
 
-theorem canonical (h : Closed s) :
+theorem canonical (h : ExactColumns s) :
     ∀ u ∈ Replay.decoded s.tree, Replay.Canonical Local.sparseTables.weights u := by
-  obtain ⟨_,r⟩ := h.table
+  have r := h.table
   exact r.valid
 
 theorem packet_zero (t : Conf) (h : ∀ w ∈ words rs k, vector C w t = 0) :

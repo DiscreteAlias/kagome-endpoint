@@ -1,11 +1,12 @@
-import Kagome.Certificate.DiagonalResult
+import Kagome.Certificate.RowFacts
+import Kagome.Certificate.Sheet
 import Kagome.Certificate.ExteriorProof
 import Kagome.Certificate.LocalBuild
 
 /-!
 All five columns as a mathematical function of the packed records.
-The universal proofs here use no compiler evaluation. The two resource-heavy
-evaluations on each data set are isolated in the evaluations directory.
+The universal proofs here use no compiler evaluation. The computational certificates
+are isolated in the evaluations directory.
 -/
 set_option autoImplicit false
 namespace Kagome.Certificate
@@ -72,6 +73,48 @@ end Exterior
 
 open Exterior
 
+def evaluated (t : Tree) (zs : List Pos) : Table :=
+  zs.map fun z => (z,direct t z)
+
+/-- The physical conclusions use the row invariants and exact values at every
+displacement. An executable transcript can supply the invariants separately. -/
+structure ExactColumns (s : Sheet) : Prop where
+  table : Replay.RowFacts s.tree Local.sparseTables
+  positions : (support s.entries).Nodup
+  values : ∀ z, direct s.tree z = entryAt s.entries z
+  actual : ∀ e ∈ s.entries, direct s.tree e.1 = e.2
+
+theorem close_of_formula {s : Sheet} (hd : s.diagonalAgreement) (hs : ExactSupport s.entries)
+    (rows : Replay.RowFacts s.tree Local.sparseTables)
+    (pairs : Formula s.tree s.entries) : ExactColumns s := by
+  have exacts := all_columns hd hs pairs
+  exact ⟨rows,hs.1,exacts,fun e he => (exacts e.1).trans (hs.2.1 e he)⟩
+
+theorem ExactColumns.outside {s : Sheet} (h : ExactColumns s) (z : Pos) (hz : z ∉ support s.entries) :
+    direct s.tree z = {} := by
+  rw [h.values,entryAt]
+  cases e : s.entries.find? (fun u => u.1 == z) with
+  | none => rfl
+  | some u =>
+    have he : u.1 = z := eq_of_beq (show (u.1 == z) = true from
+      List.find?_some (p:= fun x : Pos × Columns => x.1 == z) e)
+    exact False.elim (hz (List.mem_map.mpr ⟨u,List.mem_of_find?_eq_some e,he⟩))
+
+theorem ExactColumns.recover {s : Sheet} (h : ExactColumns s) :
+    evaluated s.tree (support s.entries) = s.entries := by
+  unfold evaluated support
+  rw [List.map_map]
+  refine Eq.trans ?_ (List.map_id s.entries)
+  apply List.map_congr_left
+  intro e he
+  exact Prod.ext rfl (h.actual e he)
+
+theorem ExactColumns.lookup {s : Sheet} (h : ExactColumns s) (v : Word) (c : Int) :
+    (Replay.build (Replay.decoded s.tree))[(reanchor v).2]? = some c ↔
+      ∃ w ∈ s.tree.rows, amplitude w = c ∧ ∃ z, translate z (Replay.tokens w) = v := by
+  have r := h.table
+  exact r.find v c
+
 /-- Two separate routes start from the same packed tree. The first uses
 the ordered executable transitions, the second an unrestricted pair sum. -/
 structure Closed (s : Sheet) : Prop where
@@ -99,8 +142,9 @@ theorem Closed.outside {s : Sheet} (h : Closed s) (z : Pos) (hz : z ∉ support 
       List.find?_some (p:= fun x : Pos × Columns => x.1 == z) e)
     exact False.elim (hz (List.mem_map.mpr ⟨u,List.mem_of_find?_eq_some e,he⟩))
 
-def evaluated (t : Tree) (zs : List Pos) : Table :=
-  zs.map fun z => (z,direct t z)
+theorem Closed.exactColumns {s : Sheet} (h : Closed s) : ExactColumns s := by
+  obtain ⟨_,p⟩ := h.table
+  exact ⟨p.facts,h.positions,h.values,h.actual⟩
 
 theorem Closed.recover {s : Sheet} (h : Closed s) :
     evaluated s.tree (support s.entries) = s.entries := by
