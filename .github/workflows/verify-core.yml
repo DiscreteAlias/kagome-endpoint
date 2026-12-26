@@ -1,4 +1,4 @@
-name: Lean input and diagonal checks
+name: Lean input, diagonal and executable regression checks
 on:
   push:
     branches: ['verification/mobile-kernel']
@@ -9,6 +9,9 @@ on:
       - 'Kagome/Certificate/Diagonal/**'
       - 'Kagome/Certificate/Checks/**'
       - 'data/**'
+      - 'tools/regression.sh'
+      - 'evaluations/Mutations.lean'
+      - 'evaluations/Regression.lean'
   workflow_dispatch:
 
 permissions:
@@ -40,10 +43,19 @@ jobs:
         run: |
           set -euo pipefail
           bash tools/replay.sh 2>&1 | tee replay.log
+      - name: Compare the two original executables and reject mutated inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/regression.sh 2>&1 | tee regression.log
+          grep -Fxq 'Both computations accept the original table' regression.log
+          grep -Fxq 'Both mobile programs agree with all entries' regression.log
       - name: Save the audit
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: core-replay
-          path: replay.log
+          path: |
+            replay.log
+            regression.log
           retention-days: 3
