@@ -97,6 +97,7 @@ def generate():
     for tag in ('triangle','mobile'):
         k.generate(tag)
     prepare_layers(k.GEN, k.PART)
+    tracked = {line[66:] for line in Path('SHA256SUMS').read_text().splitlines()}
     specs = {}
     def visit(x):
         if x in specs:
@@ -104,7 +105,9 @@ def generate():
         root, f = k.locate(x)
         deps = [y for y in k.imports(f) if y.split('.')[0] not in ('Init','Std','Lean')]
         where = f.relative_to(ROOT)
-        if root in (k.GEN, k.PART, k.CACHE/'numerals'):
+        # Generated canonical routes also live under Kagome/Certificate.
+        # A fresh worker has only the tracked tree and the wave archive.
+        if where.as_posix() not in tracked or root in (k.GEN, k.PART, k.CACHE/'numerals'):
             where = GEN/(x.replace('.','/')+'.lean')
             where.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, where)
@@ -148,7 +151,7 @@ def proof(x, r, stamp):
     out = obj(x).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
-    print('Checking', x, flush=True)
+    print(f'Checking {x}', flush=True)
     with logfile(x).open('w') as log:
         child = subprocess.run(['lean','-s262144','-j1','-o',out,src.relative_to(root)], cwd=root,
                                env={**os.environ, 'LEAN_PATH':str(LIB.resolve()), 'LEAN_NUM_THREADS':'1'},
@@ -160,7 +163,7 @@ def proof(x, r, stamp):
     check_log(x,text)
     receipt(x).write_text(json.dumps(dict(plan=stamp,name=x,owner=r['owner'],source=r['hash'],
         object=sha(out),log=sha(logfile(x)),seconds=round(time.monotonic()-start,3)),sort_keys=True))
-    print('Passed',x,round(time.monotonic()-start,2),'s',flush=True)
+    print(f'Passed {x} {time.monotonic()-start:.2f} s', flush=True)
 
 
 def verify(x, r, stamp):
@@ -218,6 +221,15 @@ def save(specs, task):
                 files.append(Path(r['src']))
     if task not in ('prepare','bridge','join'):
         files.remove(PLAN)
+    if task in ('prepare','bridge'):
+        # Check the exact archive inventory, including generated source files
+        # required only by the last job, before spending time on the wave.
+        tracked = {line[66:] for line in Path('SHA256SUMS').read_text().splitlines()}
+        available = tracked | {f.as_posix() for f in files}
+        targets = {'rows','bridge','pairs','join'} if task=='prepare' else {'pairs','join'}
+        for x,r in specs.items():
+            if r['owner'].split('-')[0] in targets:
+                require(r['src'] in available, 'missing source for next job '+x)
     index = WORK/'files.txt'
     index.write_text(''.join(str(p)+'\n' for p in files))
     subprocess.run(['tar','--use-compress-program=zstd -3 -T2','-cf',task+'.tar.zst','-T',index],check=True)
