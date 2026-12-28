@@ -27,6 +27,16 @@ $$
 
 The argument handles entangled input states. The [coefficient](PROOFS.md#two-sided-convergence) is explicit and conservative. The theorem gives an eventual estimate. Separate [finite-size theorems](physics/WitnessAudit.lean) give $E_L(1,1)<3/20$ for compatible $L\geq126$ and $E_L(1,1)<51/400$ for compatible $L\geq84{,}645$.
 
+### Corrected one-excess bound (computer-assisted)
+
+The [corrected mobile trial](research/corrected-packets/README.md) gives, for every compatible $L\ge 9$,
+
+$$
+E_L(1,1)\leq \frac{554530308640414106860}{4354528122459928705173}\approx 0.12734567168833734.
+$$
+
+The convergence and width results above give the same upper bound on $\varepsilon(1,1)$ and $W(1)$. This new calculation is outside the v0.2.0 Lean proofs. Run `bash research/corrected-packets/run.sh` to reproduce both corrected trials.
+
 ## Where to inspect the proof
 
 | Question | Lean entry point |
