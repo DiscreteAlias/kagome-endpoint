@@ -27,15 +27,26 @@ $$
 
 The argument handles entangled input states. The [coefficient](PROOFS.md#two-sided-convergence) is explicit and conservative. The theorem gives an eventual estimate. Separate [finite-size theorems](physics/WitnessAudit.lean) give $E_L(1,1)<3/20$ for compatible $L\geq126$ and $E_L(1,1)<51/400$ for compatible $L\geq84{,}645$.
 
-### Corrected one-excess bound (computer-assisted)
+### Stronger one-excess bound (computer-assisted)
 
-The [corrected mobile trial](research/corrected-packets/README.md) gives, for every compatible $L\ge 9$,
+The [expanded 1,765,390-row trial](research/expanded-packet/README.md) gives
 
 $$
-E_L(1,1)\leq \frac{554530308640414106860}{4354528122459928705173}\approx 0.12734567168833734.
+ W(1)\leq\varepsilon(1,1)<U_*=
+ \frac{158005315187393265766}{1250000000057496319383}
+ \approx 0.1264042521441004.
 $$
 
-The convergence and width results above give the same upper bound on $\varepsilon(1,1)$ and $W(1)$. This new calculation is outside the v0.2.0 Lean proofs. Run `bash research/corrected-packets/run.sh` to reproduce both corrected trials.
+The unmodified packet gives $E_L(1,1)\leq U_*$ for compatible $L\geq 12$. At $L=9$ some translates coincide. Including their signed contributions gives $E_9(1,1)<0.12640428$. A small reweighting proves the strict inequality for the plane limit.
+
+The [previous corrected trial](research/corrected-packets/README.md) gave $U\approx 0.12734567168833734$ for all compatible $L\geq 9$. Two widely separated packets with at most [nine marked centers in total](research/expanded-packet/README.md#why-the-previous-threshold-fails-by-nine-marks) already have energy below $2U$ for a neighborhood of momenta. Their energy at the tested off-axis point exceeds $2U_*$. The example rules out using the old threshold to prove nonbinding at all cutoffs. Whether the two excitations bind remains open.
+
+Both calculations are outside the v0.2.0 Lean proofs. To reproduce them, run
+
+```sh
+bash research/expanded-packet/run.sh
+bash research/corrected-packets/run.sh
+```
 
 ## Where to inspect the proof
 
