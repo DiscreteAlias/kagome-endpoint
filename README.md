@@ -2,7 +2,7 @@
 
 **v0.2.0 · Verified on 26 December 2026.** Lean 4.24.0 checked the [10,026-row triangle certificate](evaluations/PairsTriangle.lean), the [600,000-row mobile certificate](evaluations/PairsMobile.lean) and the [downstream physics](records/kernel/full-physics.log). [All 45 jobs passed](https://github.com/DiscreteAlias/kagome-endpoint/actions/runs/51999730461). The [audit summary](records/kernel/audit.txt) describes the change from [v0.1.0](https://github.com/DiscreteAlias/kagome-endpoint/releases/tag/v0.1.0).
 
-**Current research · 28 December 2026.** [The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks. The unrestricted question remains open.
+**Current research · 28 December 2026.** [The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. The unrestricted question remains open.
 
 How much does it cost to add a fixed number of spin flips to the $7/9$ kagome crystal? This Lean 4.24.0 project constructs trial states for one additional flip and bounds how fast the fixed-excess energy approaches its infinite-plane limit.
 
@@ -54,10 +54,13 @@ bash research/corrected-packets/run.sh
 
 With at most two or three marked centers in total, [the interacting energy lies below the separated spectrum](research/matched-cutoffs/README.md) at every momentum. At three marks the separated threshold exceeds 0.55214948525476. Contact gives energy below 0.541753 everywhere and below 0.5406191 in a rectangle including the previously tested off-axis point.
 
+At **four total marks** the separated threshold is at least 0.428 at every momentum. The [interacting trial](research/matched-cutoffs/four/contact4.md) gives a discrete level below separation whenever $k_x^2+k_y^2-k_xk_y\le0.221$. At the off-axis test point, the energy is below 0.416611 and the gap exceeds 0.011389.
+
 The cutoff can favor two nearby excitations because they share a bridge. The [limit argument](research/matched-cutoffs/separation.md#removing-the-cutoff) explains why a finite-cutoff gap alone cannot settle binding in the full model. These results are outside the Lean proofs. Reproduce the checks with
 
 ```sh
 bash research/matched-cutoffs/run.sh
+bash research/matched-cutoffs/four/run.sh
 ```
 
 ## Where to inspect the proof

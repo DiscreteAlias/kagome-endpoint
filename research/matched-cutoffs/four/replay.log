@@ -1,0 +1,104 @@
+charges, slots, sums, matrices, grade floors / 10^6 [0] 71 80 27 {1: 136807, 2: 46378, 3: -143069}
+charges, slots, sums, matrices, grade floors / 10^6 [2] 124 178 41 {1: 643644, 2: 454197, 3: 363768}
+charges, slots, sums, matrices, grade floors / 10^6 [3, 4, 5] 181 839 61 {1: 971650, 2: 966650, 3: 961649}
+neutral and double combined 500575 / 10^6
+PASS isolated V and orthogonal complement, and nonadjacent pairs
+PASS 405000 V 272796 orthogonal 314911 pair 202500 remaining P2 costs 132204 90089
+PASS 410000 V 272551 orthogonal 312273 pair 205000 remaining P2 costs 137449 97727
+PASS 415000 V 272305 orthogonal 309618 pair 207500 remaining P2 costs 142695 105382
+PASS 420000 V 272058 orthogonal 306948 pair 210000 remaining P2 costs 147942 113052
+PASS 425000 V 271809 orthogonal 304261 pair 212500 remaining P2 costs 153191 120739
+PASS 430000 V 271559 orthogonal 301558 pair 215000 remaining P2 costs 158441 128442
+PASS direct star, two allowed sides, mask 3 floor 4/25 per excess
+PASS direct star, two allowed sides, mask 5 floor 4/25 per excess
+PASS direct star, two allowed sides, mask 9 floor 4/25 per excess
+triple ((0, 0), (1, 0), (0, 1)) order 5172 ports 768 error units 10566917
+triple ((0, 0), (1, 0), (-1, 1)) order 4098 ports 702 error units 5215172
+triple ((0, 0), (1, 0), (-1, 0)) order 4098 ports 702 error units 4931484
+triple ((0, 0), (1, 0), (8, 0)) order 3195 ports 636 error units 455080
+incident charges x6 [48, 66, 60, 72]
+positive pair block (1, 0)
+positive pair block (2, 0)
+positive pair block (1, 1)
+positive pair block (5, 0)
+PASS K3 millionths V 214000 U 170000 P2 156500 P3 47000
+triple ((0, 0), (1, 0), (0, 1)) order 5172 ports 768 error units 7448343
+triple ((0, 0), (1, 0), (-1, 1)) order 4098 ports 702 error units 3960889
+triple ((0, 0), (1, 0), (-1, 0)) order 4098 ports 702 error units 3776329
+triple ((0, 0), (1, 0), (8, 0)) order 3195 ports 636 error units 370089
+incident charges x6 [48, 66, 60, 72]
+positive pair block (1, 0)
+positive pair block (2, 0)
+positive pair block (1, 1)
+positive pair block (5, 0)
+PASS K3 millionths V 258000 U 214000 P2 126500 P3 -790000
+PASS separated trial at four marks below .4406 + .11 q
+shape 1 d 20 orbit 1 to 20
+shape 2 d 675 orbit 3 to 695
+shape 2 d 455 orbit 3 to 1150
+shape 2 d 455 orbit 3 to 1605
+shape 2 d 455 orbit 6 to 2060
+shape 2 d 455 orbit 3 to 2515
+shape 3 d 13639 orbit 3 to 16154
+shape 3 d 9983 orbit 6 to 26137
+shape 3 d 9983 orbit 12 to 36120
+shape 3 d 13639 orbit 6 to 49759
+shape 3 d 18264 orbit 2 to 68023
+shape 3 d 9983 orbit 12 to 78006
+shape 3 d 9983 orbit 12 to 87989
+shape 3 d 7143 orbit 2 to 95132
+shape 4 d 245296 orbit 3 to 340428
+shape 4 d 245296 orbit 12 to 585724
+shape 4 d 317525 orbit 12 to 903249
+shape 4 d 245296 orbit 6 to 1148545
+shape 4 d 407304 orbit 3 to 1555849
+shape 4 d 245296 orbit 6 to 1801145
+shape 4 d 244480 orbit 2 to 2045625
+block 0 nnz 56
+block 1 nnz 4089
+block 2 nnz 5672
+block 3 nnz 7255
+block 4 nnz 8838
+block 5 nnz 10421
+block 6 nnz 124466
+block 7 nnz 186367
+block 8 nnz 248268
+block 9 nnz 373267
+block 10 nnz 590457
+block 11 nnz 652598
+block 12 nnz 714739
+block 13 nnz 742240
+block 14 nnz 3300964
+block 15 nnz 6066470
+block 16 nnz 10410091
+block 17 nnz 13152479
+block 18 nnz 19662633
+block 19 nnz 22663977
+block 20 nnz 25582633
+h 0 cross -80517680994134982721536
+h 1 cross -129663016761985155072000
+h 3 cross -12319886134353784209408
+h 4 cross -2586506355204603573731328
+h 7 cross -22116771958212910448640
+h 9 cross -4523784135895992222351360
+h 12 cross -54297338460972215415570432
+h 13 cross -2600958626554144936034304
+h 16 cross -1839480681994841533317120
+h 19 cross -118153251473644962643968
+h 21 cross -6139674753813948247179264
+h 27 cross -266146251394771162497024
+h 28 cross -6217959632838193988960256
+h 31 cross -197228710200180899708928
+h 36 cross -19702145582132374767403008
+h 48 cross -9139895450932055113728
+h 52 cross -7425964905241783173120
+h 64 cross -3688390131030673588224
+Norm 40337521966488012980502528 numerator 33609868654190517168242688 debit 1795112890524837609422192640
+q <= 0/10^6 upper 0.4166079993971 < 416608/10^6
+q <= 51/10^6 upper 0.41661062626954 < 416611/10^6
+q <= 84/10^6 upper 0.41661232601053 < 416613/10^6
+q <= 7500/10^6 upper 0.41699430416782 < 417000/10^6
+q <= 26000/10^6 upper 0.41794718926893 < 417948/10^6
+q <= 27000/10^6 upper 0.4179986965717 < 418000/10^6
+q <= 250000/10^6 upper 0.42948482508778 < 429485/10^6
+PASS matched total-mark comparison at four

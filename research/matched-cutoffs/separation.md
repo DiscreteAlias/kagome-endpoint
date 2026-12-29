@@ -1,6 +1,6 @@
 # Comparing contact and separation with one common budget
 
-This note gives the variational meaning of the [two- and three-mark tests](README.md). The separation argument applies at any fixed finite mark cutoff. The limit statement at the end concerns global infima over momentum. It gives a criterion for the untruncated problem and makes no assumption that a gap observed at a few cutoffs persists.
+This note gives the variational meaning of the [two-, three- and four-mark tests](README.md). The separation argument applies at any fixed finite mark cutoff. The limit statement at the end concerns global infima over momentum. It gives a criterion for the untruncated problem and makes no assumption that a gap observed at a few cutoffs persists.
 
 ## Model and operators
 
@@ -64,4 +64,4 @@ $$
    =2\varepsilon(1,1)-\varepsilon(2,1).
 $$
 
-Both terms decrease, but their difference need not be monotone on that account. Proving a fixed positive lower bound for this **global** gap along an unbounded sequence of cutoffs would establish strict binding. Showing that it approaches zero along such a sequence would establish two-excess nonbinding. A fixed-momentum gap alone still needs comparison to the global threshold. Neither finite-cutoff result here settles the limit or the bulk-width equality.
+Both terms decrease, but their difference need not be monotone on that account. Proving a fixed positive lower bound for this **global** gap along an unbounded sequence of cutoffs would establish strict binding. Showing that it approaches zero along such a sequence would establish two-excess nonbinding. A fixed-momentum gap alone still needs comparison to the global threshold. None of the finite-cutoff results here settles the limit or the bulk-width equality.
