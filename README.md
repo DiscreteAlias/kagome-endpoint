@@ -8,6 +8,8 @@
 
 [One-excess lower estimates](research/lower-response/README.md) force over 11.67% of the probability above two marks in the minimizing limit. A scalar Schur estimate fails at every mark cutoff and every momentum, even at zero target energy.
 
+The [interface estimates](research/interfaces/README.md) give a positive cost per unit length for two classes of charged walls separating crystal colors. A droplet of either geometry with at most perimeter-order excess needs a hopping energy gain proportional to its perimeter across the specified cuts to approach $W$, even with an arbitrary core.
+
 How much does it cost to add a fixed number of spin flips to the $7/9$ kagome crystal? This Lean 4.24.0 project constructs trial states for one additional flip and bounds how fast the fixed-excess energy approaches its infinite-plane limit.
 
 [Proof guide](PROOFS.md) · [Full verification](PROOFS.md#reproduce) · [Audit records](records/kernel/README.md) · [Underlying model](https://github.com/DiscreteAlias/kagome-plateau/tree/134660152fe7447650a9f17acf45048b853a271c)
