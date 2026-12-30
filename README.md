@@ -33,7 +33,18 @@ The argument handles entangled input states. The [coefficient](PROOFS.md#two-sid
 
 ### Stronger one-excess bound (computer-assisted)
 
-The [expanded 1,765,390-row trial](research/expanded-packet/README.md) gives
+The [2,475,348-row trial](research/dressed-packets/README.md) gives
+
+$$
+ W(1)\le\varepsilon(1,1)\le U_{\rm d}
+ =\frac{394870147303365036853936299698747003}
+ {3131596376311905945860369039775484002}
+ <0.126092286443 .
+$$
+
+This puts the bulk lower critical field above $2.873907713557$ at exchange one. Two separated copies at the off-axis test point cost less than 0.252247127 with only ten total marks. The calculation uses the plane limit.
+
+The earlier [expanded 1,765,390-row trial](research/expanded-packet/README.md) gives
 
 $$
  W(1)\leq\varepsilon(1,1)<U_*=
@@ -45,9 +56,10 @@ The unmodified packet gives $E_L(1,1)\leq U_*$ for compatible $L\geq 12$. At $L=
 
 The [previous corrected trial](research/corrected-packets/README.md) gave $U\approx 0.12734567168833734$ for all compatible $L\geq 9$. Two widely separated packets with at most [nine marked centers in total](research/expanded-packet/README.md#why-the-previous-threshold-fails-by-nine-marks) already have energy below $2U$ for a neighborhood of momenta. Their energy at the tested off-axis point exceeds $2U_*$. The example rules out using the old threshold to prove nonbinding at all cutoffs. Whether the two excitations bind remains open.
 
-Both calculations are outside the v0.2.0 Lean proofs. To reproduce them, run
+These calculations are outside the v0.2.0 Lean proofs. To reproduce them, run
 
 ```sh
+bash research/dressed-packets/run.sh
 bash research/expanded-packet/run.sh
 bash research/corrected-packets/run.sh
 ```
