@@ -4,7 +4,7 @@
 
 **Current research · 30 December 2026.** The [critical field analysis](research/critical-field/README.md) excludes a direct magnetization drop from $7/9$ to $5/9$ or lower. Whether the one-excess gap stays positive at the lower edge is open.
 
-[Strict particle addition](research/strict-addition/README.md) gives $e_{r+1}>e_r$ for every fixed nonnegative integer $r$ with $\Delta>-1/4$. At the Heisenberg point the one-excess minimum is an isolated eigenvalue in each minimizing momentum fiber. Its [relative diameter cutoff](research/strict-addition/localization.md) gives exponentially convergent lower and upper bounds with very conservative constants.
+[Strict particle addition](research/strict-addition/README.md) gives $e_{r+1}>e_r$ for every fixed nonnegative integer $r$ with $\Delta>-1/4$. At the Heisenberg point the one-excess minimum is an isolated eigenvalue in each minimizing momentum fiber. Its [relative diameter cutoff](research/strict-addition/localization.md) gives exponentially convergent lower and upper bounds with very conservative constants. A [momentum grid](research/strict-addition/grid.md) adds error below $18/N^2$ on an $N$ by $N$ grid, uniformly in the charge and mark count.
 
 A [quantitative disk gap](research/disk-gap/README.md) gives $e_1\ge W\ge 2^{-2^{2^{73}}}$ without any mark restriction at the Heisenberg point. This is a conditioning estimate, far below the scale needed to decide the mechanism.
 
