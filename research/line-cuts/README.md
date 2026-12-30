@@ -1,5 +1,7 @@
 # A spatial error bound from projected lines
 
+The [sampled-strip refinement](windows.md) improves the sufficient size and the error coefficient below. It also gives a [direct radius for the relative-diameter estimate](exterior.md).
+
 Let $e_1$ be the unrestricted plane one-excess infimum at unit exchange. Write $A_b$ for the [fixed-square minimum](../critical-field/pressure.md#finite-boxes-and-main-conclusions) with one excess and $b$ by $b$ coarse centers. Include all facing triangles with the crossing bridges held empty. Let $B=2^{96}\Gamma$ be the [defect coefficient](../critical-field/square_root.md#from-periodic-defects-to-a-diagonal-bound).
 
 We can take either of the following coefficients $C$.
