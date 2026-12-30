@@ -1,5 +1,7 @@
 # Bounding the hole channel by counting occupied boxes
 
+A [refinement using failure areas](exceptional.md) gives a stronger explicit increment and a [smaller exterior radius](../line-cuts/exterior.md) for the one-excess problem.
+
 Take the Heisenberg point with exchange one, and write $e_r$ for the plane infimum at fixed excess $r$. Let $B=2^{96}\Gamma$ be the [coefficient of the defect bound](../critical-field/square_root.md#from-periodic-defects-to-a-diagonal-bound). We improve the [strict addition estimate](../strict-addition/README.md) at this point. Put
 $$
  R_r=\left\lceil[9(27r+130)B]^4\right\rceil,\qquad

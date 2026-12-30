@@ -8,7 +8,7 @@
 
 A [quantitative disk gap](research/disk-gap/README.md) gives $e_1\ge W\ge 2^{-2^{2^{73}}}$ without any mark restriction at the Heisenberg point. This is a conditioning estimate, far below the scale needed to decide the mechanism. A [more precise use of the same counting inequalities](research/line-cuts/sharper.md#unrestricted-energy-per-excess) increases the lower bound at fixed projection factor by more than $10^9$.
 
-[Cutting along empty lines](research/line-cuts/README.md) bounds the unrestricted one-excess energy using the full fixed square of side $s-3$ with error at most $5(C/s)^2$ for $s\ge120C$, where $C=2^{44}\Gamma$. This needs no breakup gap. The known value of the coefficient remains very large.
+[Cutting along empty lines](research/line-cuts/README.md) and [counting strips of failures](research/line-cuts/windows.md) give an unrestricted one-excess enclosure in a fixed square of side $s-3$. For $s\ge2^{45}\Gamma$ the error is at most $3.57(2^{25}\Gamma/s)^2$ without a breakup gap. The same argument gives a [direct exterior radius](research/line-cuts/exterior.md) for exponential convergence in relative diameter with a [sharper hole-channel gap](research/sparse-removal/exceptional.md). The coefficient remains very large.
 
 [The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. At [five marks](research/matched-cutoffs/five/README.md) a separated trial beats the selected contact trial near zero. The unrestricted question remains open.
 
