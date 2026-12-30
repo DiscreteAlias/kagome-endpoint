@@ -1,0 +1,27 @@
+PASS five triangle sizes, spin labels, reset cuts and shared edges
+Shift in thousandths 30 deep coefficient 5814
+PASS patch 2 side widths 6 6
+PASS patch 3 side widths 11 10
+PASS removal and high counts, Gram order 286
+PASS patch 4 side widths 7 6
+PASS oriented endpoints and private complements
+PASS both side parities and both signs at count 2 orders 12 12
+PASS both side parities and both signs at count 3 orders 249 249
+PASS both side parities and both signs at count 4 orders 1096 1096
+PASS both side parities and both signs at count 5 orders 1805 1803
+PASS both side parities and both signs at count 6 orders 1451 1447
+PASS both side parities and both signs at count 7 orders 528 525
+PASS both side parities and both signs at count 8 orders 85 84
+Shift in thousandths 35 deep coefficient 5782
+PASS patch 2 side widths 6 6
+PASS patch 3 side widths 12 12
+PASS removal and high counts, Gram order 396
+PASS patch 4 side widths 9 9
+PASS oriented endpoints and private complements
+PASS both side parities and both signs at count 2 orders 12 12
+PASS both side parities and both signs at count 3 orders 252 252
+PASS both side parities and both signs at count 4 orders 1302 1302
+PASS both side parities and both signs at count 5 orders 2466 2466
+PASS both side parities and both signs at count 6 orders 2286 2286
+PASS both side parities and both signs at count 7 orders 918 918
+PASS both side parities and both signs at count 8 orders 162 162
