@@ -1,0 +1,36 @@
+PASS direct star, two allowed sides, mask 3 floor 4/25 per excess
+PASS direct star, two allowed sides, mask 5 floor 4/25 per excess
+PASS direct star, two allowed sides, mask 9 floor 4/25 per excess
+PASS isolated V and orthogonal complement, and nonadjacent pairs
+PASS K2 V, U, P2 269000 276000 232000
+triple ((0, 0), (1, 0), (0, 1)) order 5172 ports 768 error units 10606013
+triple ((0, 0), (1, 0), (-1, 1)) order 4098 ports 702 error units 5255470
+triple ((0, 0), (1, 0), (-1, 0)) order 4098 ports 702 error units 5026869
+triple ((0, 0), (1, 0), (8, 0)) order 3195 ports 636 error units 456324
+incident charges x6 [48, 66, 60, 72]
+positive pair block (1, 0)
+positive pair block (2, 0)
+positive pair block (1, 1)
+positive pair block (5, 0)
+PASS K3 millionths V 235000 U 187000 P2 145000 P3 55000
+charges, slots, sums, matrices, grade floors / 10^6 [1] 418 2242 82 [143430, 51859, 17808, -95208]
+charges, slots, sums, matrices, grade floors / 10^6 [1] 418 2242 82 [143430, 99859, 10801, -932248]
+[143430, 143430, 51859, 17808, -95208]
+[143430, 143430, 99859, 10801, -932248]
+[235000, 187000, 145000, 55000]
+[269000, 276000, 232000]
+[381966, 1219000]
+one and one 286752
+charges, slots, sums, matrices, grade floors / 10^6 [0] 300 1205 67 [118701, 123070, -914967, -157178]
+charges, slots, sums, matrices, grade floors / 10^6 [0] 71 80 27 [171034, 23089, -264474]
+charges, slots, sums, matrices, grade floors / 10^6 [0] 11 7 7 [212777, 44056]
+charges, slots, sums, matrices, grade floors / 10^6 [0] 1 1 1 [499800]
+charges, slots, sums, matrices, grade floors / 10^6 [2] 525 3640 97 [342202, 289668, 247723, -39500]
+charges, slots, sums, matrices, grade floors / 10^6 [2] 124 178 41 [337632, 437411, 416244]
+charges, slots, sums, matrices, grade floors / 10^6 [2] 17 10 11 [1375468, 724773]
+charges, slots, sums, matrices, grade floors / 10^6 [2] 1 1 1 [617478]
+zero and two 460299
+charges, slots, sums, matrices, grade floors / 10^6 [3, 4, 5, 6] 781 33715 141 [549800, 549112, 548428, 549030]
+other charge splits 548428
+PASS lower bound for every separated channel at five marks 286752
+PASS five-mark one-plus-one trial below 0.34133 + 0.03082 q

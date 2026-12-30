@@ -4,7 +4,7 @@
 
 **Current research · 29 December 2026.** The [critical field analysis](research/critical-field/README.md) excludes a direct magnetization drop from $7/9$ to $5/9$ or lower. Whether the one-excess gap stays positive at the lower edge is open.
 
-[The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. The unrestricted question remains open.
+[The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. At [five marks](research/matched-cutoffs/five/README.md) a separated trial beats the selected contact trial near zero. The unrestricted question remains open.
 
 How much does it cost to add a fixed number of spin flips to the $7/9$ kagome crystal? This Lean 4.24.0 project constructs trial states for one additional flip and bounds how fast the fixed-excess energy approaches its infinite-plane limit.
 
@@ -58,11 +58,15 @@ With at most two or three marked centers in total, [the interacting energy lies 
 
 At **four total marks** the separated threshold is at least 0.428 at every momentum. The [interacting trial](research/matched-cutoffs/four/contact4.md) gives a discrete level below separation whenever $k_x^2+k_y^2-k_xk_y\le0.221$. At the off-axis test point, the energy is below 0.416611 and the gap exceeds 0.011389.
 
+At **five total marks** the essential threshold lies in $[0.286752,0.341332)$ at the off-axis point. The selected contact trial costs more than 0.355250 there. [The failed comparison](research/matched-cutoffs/five/README.md) excludes those amplitudes. Whether a different state binds remains open. A six-mark contact trial costs less than 0.341650 at that point.
+
 The cutoff can favor two nearby excitations because they share a bridge. The [limit argument](research/matched-cutoffs/separation.md#removing-the-cutoff) explains why a finite-cutoff gap alone cannot settle binding in the full model. These results are outside the Lean proofs. Reproduce the checks with
 
 ```sh
 bash research/matched-cutoffs/run.sh
 bash research/matched-cutoffs/four/run.sh
+bash research/matched-cutoffs/five/verify_exterior.sh
+bash research/matched-cutoffs/five/run-contact56.sh
 ```
 
 ### Mechanism at the lower critical field
