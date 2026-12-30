@@ -2,7 +2,7 @@
 
 **v0.2.0 · Verified on 26 December 2026.** Lean 4.24.0 checked the [10,026-row triangle certificate](evaluations/PairsTriangle.lean), the [600,000-row mobile certificate](evaluations/PairsMobile.lean) and the [downstream physics](records/kernel/full-physics.log). [All 45 jobs passed](https://github.com/DiscreteAlias/kagome-endpoint/actions/runs/51999730461). The [audit summary](records/kernel/audit.txt) describes the change from [v0.1.0](https://github.com/DiscreteAlias/kagome-endpoint/releases/tag/v0.1.0).
 
-**Current research · 29 December 2026.** The [critical field analysis](research/critical-field/README.md) excludes a direct magnetization drop from $7/9$ to $5/9$ or lower. Whether the one-excess gap stays positive at the lower edge is open.
+**Current research · 30 December 2026.** The [critical field analysis](research/critical-field/README.md) excludes a direct magnetization drop from $7/9$ to $5/9$ or lower. Whether the one-excess gap stays positive at the lower edge is open.
 
 [The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. At [five marks](research/matched-cutoffs/five/README.md) a separated trial beats the selected contact trial near zero. The unrestricted question remains open.
 
@@ -39,12 +39,13 @@ The argument handles entangled input states. The [coefficient](PROOFS.md#two-sid
 
 ### Stronger one-excess bound (computer-assisted)
 
-Optimizing four amplitudes in the [dressed packet](research/pair-response/README.md) gives $W(1)\le\varepsilon(1,1)<0.12609228080457$. In the field convention $h_{\rm lower}=3-W(1)$ this puts the lower critical field above $2.87390771919543$. Two different calculations test binding with that packet.
+Optimizing four amplitudes in the [dressed packet](research/pair-response/README.md) gives $W(1)\le\varepsilon(1,1)<0.12609228080457$. In the field convention $h_{\rm lower}=3-W(1)$ this puts the lower critical field above $2.87390771919543$. Three calculations test binding with different choices of weights and geometry.
 
 * [Moving midpoint](research/pair-response/README.md) finds attractive local terms. Arbitrary superpositions of the allowed pairs stay at or above the optimized separated energy at every momentum.
 * [Three-mark contact region](research/dressed-contact/README.md) allows the two excitations to exchange charge at short range and keeps the original packet weights. It proves equality with the separated infimum in each momentum fiber with $k_x^2+k_y^2-k_xk_y\le0.45$.
+* [Four-mark contact](research/four-contact/README.md) includes all charge-two words through four marks in three columns and [occupied crossings between the clouds](research/overlap/README.md). It proves equality with separation for $k_x^2+k_y^2-k_xk_y\le0.195$. On arbitrary supports with at most four marks in total, a separate bound gives $H^{(2)}_{\le4}\succeq0.2768I$.
 
-Both calculations use all 2,475,348 terms on each side at large separation. They restrict how the clouds overlap. Neither gives a lower bound for unrestricted pairs.
+All three calculations use all 2,475,348 terms on each side at large separation. Each restricts how the clouds overlap. Unrestricted binding remains open.
 
 The [2,475,348-row trial](research/dressed-packets/README.md) gives
 

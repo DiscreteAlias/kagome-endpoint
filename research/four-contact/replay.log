@@ -1,0 +1,18 @@
+PASS stars, slots and sums 155 972 3906
+PASS global.txt grade floors / 1e6 [276874, 276854, 276833, 276814]
+PASS coupled.txt grade floors / 1e6 [271522, 271501, 271481, 271462]
+PASS spectator 1 response < 71689 / 1e6
+PASS spectator 2 response < 79991 / 1e6
+PASS spectator 3 response < 79914 / 1e6
+PASS total boundary cost < 295511 / 1e6
+PASS mixed path, first contraction and right coefficient -10863309 4332749
+PASS q <= .195, C upper / 1e12 271333684650
+PASS span 3 surplus after all seam costs / 1e12 340193099737
+PASS span 4 surplus after all seam costs / 1e12 103789113
+PASS span 5 surplus after all seam costs / 1e12 283688272
+PASS span 6 surplus after all seam costs / 1e12 27216311
+PASS span 7 surplus after all seam costs / 1e12 26767857
+PASS span 8 surplus after all seam costs / 1e12 1619883
+PASS span 9 surplus after all seam costs / 1e12 3466355
+PASS span 10 surplus after all seam costs / 1e12 0
+PASS four-mark contact with all eligible crossings, coupling through 1.07
