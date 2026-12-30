@@ -1,0 +1,16 @@
+PASS two complete clouds, zero-momentum threshold 394870147303365036853936299698747003/1565798188155952972930184519887742001
+PASS row 3 surplus >= 321470881 / 1e9
+PASS row 4 surplus >= 44640355 / 1e9
+PASS row 5 surplus >= 2397349 / 1e9
+PASS row 6 surplus >= 1472738 / 1e9
+PASS row 7 surplus >= 8770 / 1e9
+PASS row 8 surplus >= 4881 / 1e9
+PASS row 9 surplus >= 0 / 1e9
+PASS row 10 surplus >= 0 / 1e9
+PASS two-mark departure squared norm < 0.02770
+charges, slots, sums, matrices, grade floors / 10^6 [2] 124 178 41 [337632, 437411, 416244]
+PASS enhanced star 1 0 order 39
+PASS enhanced star 2 0 order 15
+PASS enhanced star 2 1 order 21
+PASS enhanced star 2 32 order 21
+PASS boundary debit < 0.303, even 1.02 times the coupling is safe

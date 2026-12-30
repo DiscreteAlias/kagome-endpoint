@@ -35,6 +35,13 @@ The argument handles entangled input states. The [coefficient](PROOFS.md#two-sid
 
 ### Stronger one-excess bound (computer-assisted)
 
+Optimizing four amplitudes in the [dressed packet](research/pair-response/README.md) gives $W(1)\le\varepsilon(1,1)<0.12609228080457$. In the field convention $h_{\rm lower}=3-W(1)$ this puts the lower critical field above $2.87390771919543$. Two different calculations test binding with that packet.
+
+* [Moving midpoint](research/pair-response/README.md) finds attractive local terms. Arbitrary superpositions of the allowed pairs stay at or above the optimized separated energy at every momentum.
+* [Three-mark contact region](research/dressed-contact/README.md) allows the two excitations to exchange charge at short range and keeps the original packet weights. It proves equality with the separated infimum in each momentum fiber with $k_x^2+k_y^2-k_xk_y\le0.45$.
+
+Both calculations use all 2,475,348 terms on each side at large separation. They restrict how the clouds overlap. Neither gives a lower bound for unrestricted pairs.
+
 The [2,475,348-row trial](research/dressed-packets/README.md) gives
 
 $$
@@ -44,7 +51,7 @@ $$
  <0.126092286443 .
 $$
 
-This puts the bulk lower critical field above $2.873907713557$ at exchange one. Two separated copies at the off-axis test point cost less than 0.252247127 with only ten total marks. The calculation uses the plane limit.
+Two separated copies at the off-axis test point cost less than 0.252247127 with only ten total marks. The calculation uses the plane limit.
 
 The earlier [expanded 1,765,390-row trial](research/expanded-packet/README.md) gives
 

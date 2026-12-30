@@ -1,0 +1,4 @@
+Twice the optimized packet energy is in (0.25218456160913, 0.25218456160914)
+Most negative contact correction in (-0.032366939, -0.032366938)
+Verified 236 strict inequalities from d = -8 through 21 and the comparison at the infinite tail
+PASS   H >= threshold + (1/3) P[d <= 4] + 32 V_minus
