@@ -31,6 +31,8 @@ $$
 
 The argument handles entangled input states. The [coefficient](PROOFS.md#two-sided-convergence) is explicit and conservative. The theorem gives an eventual estimate. Separate [finite-size theorems](physics/WitnessAudit.lean) give $E_L(1,1)<3/20$ for compatible $L\geq126$ and $E_L(1,1)<51/400$ for compatible $L\geq84{,}645$.
 
+**Quadratic rate (research proof).** A [separate argument](research/critical-field/second_order.md) gives $O_{m,\Delta}(L^{-2})$ for the same fixed positive excess and $\Delta>-1/2$. It also provides a lower enclosure from a finite box with empty boundary bridges. This improvement is outside Lean and its constants are too large for a useful numerical comparison at present.
+
 ### Stronger one-excess bound (computer-assisted)
 
 The [2,475,348-row trial](research/dressed-packets/README.md) gives
