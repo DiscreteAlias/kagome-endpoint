@@ -1,9 +1,11 @@
 # Four-mark contact with two dressed packets and occupied crossings
 
-At the Heisenberg point the two-excess problem has two useful comparisons.
+At the Heisenberg point the two-excess problem has two useful comparisons and an unrestricted probability estimate.
 
 * **Any four marks.** In the whole plane, at all momenta and with no support restriction except at most four marks in total, $H^{(2)}_{\le 4}\succeq 0.2768 I$. Thus even the [level below the four-mark continuum](../matched-cutoffs/four/README.md) costs over $0.0246154$ more than two separated [dressed packets](../dressed-packets/README.md) at zero momentum. A trial with four marks alone cannot establish binding below the unrestricted global two-packet threshold.
 * **Four marks at contact, full packets at infinity.** In each of the two spaces below, the spectral bottom and the bottom of the essential spectrum both equal the separated energy $C(k)$ for $q=k_x^2+k_y^2-k_xk_y\le 0.195$. This includes the off-axis test point. At every other momentum the bottom is at least $C(0)=2U_{\rm d}\simeq 0.25218457288446$. These statements survive multiplying the direct coupling from products into the core and its adjoint by a real factor of magnitude at most $1.07$.
+
+For [unrestricted pairs](fifth.md) approaching the plane infimum, more than 0.4332% of the probability must lie above four marks in the limit. This also holds in every momentum fiber with $q\le0.00015$.
 
 These are computer-assisted results outside Lean. The first comparison allows arbitrary geometry. The second permits many more marks but constrains how the two clouds approach and cross. Neither settles unrestricted binding.
 

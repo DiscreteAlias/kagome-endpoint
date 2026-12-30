@@ -156,7 +156,9 @@ if __name__=="__main__":
     c=sum(t.values())
     assert c==Q(394870147303365036853936299698747003,1565798188155952972930184519887742001)
     q=Q(".195")
-    ceiling=c+q*seam.penalty({p:-z for p,z in t.items()},q)
+    slope=seam.penalty({p:-z for p,z in t.items()},q)
+    ceiling=c+q*slope
+    assert slope<=Q(".098200573154") and c+Q(".00015")*slope<Q(".2522")
     assert ceiling<Q(".2714")
     print("PASS q <= .195, C upper / 1e12",1+int(ceiling*10**12))
     for r in range(3,11):

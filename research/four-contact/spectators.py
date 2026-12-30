@@ -24,7 +24,7 @@ def slot(n, k, F, G, b, p):
     return n, k, a, g, d, p
 
 
-def enumeration():
+def enumeration(leaves=None):
     rows = set()
     for T in shapes(4):
         m = len(T)
@@ -58,7 +58,13 @@ def enumeration():
                             outside = occ[j] - int(bool(c[i] & t))
                             if occ[i] in (1, 2, 3) and outside >= 2:
                                 G |= t
-                        row.append(slot(occ[i], k, F, G, c[i], p[i]))
+                        label = slot(occ[i], k, F, G, c[i], p[i])
+                        if leaves is not None and m == 4 and p[i]:
+                            # Reference leaves outside the actor, before opening.
+                            count = sum(j != i and p[j] == 0 and c[j].bit_count() == 1
+                                        for j in range(m))
+                            leaves[label] = max(leaves.get(label, 0), count)
+                        row.append(label)
                     rows.add(tuple(sorted(row)))
     S = sorted({s for row in rows for s in row})
     ix = {s: j for j, s in enumerate(S)}
