@@ -1,0 +1,23 @@
+PASS channels, occupancy 2 order 66 10 checks
+PASS channels, occupancy 3 order 220 10 checks
+PASS channels, occupancy 4 order 495 10 checks
+PASS channels, occupancy 5 order 792 10 checks
+PASS channels, occupancy 6 order 924 10 checks
+PASS 12 sites, all occupation sectors, factor columns 51
+PASS 19 sites, occupation 1 both signs, order 1
+PASS 19 sites, occupation 2 both signs, order 13
+PASS 19 sites, occupation 3 both signs, order 83
+PASS 19 sites, occupation 4 both signs, order 318
+PASS 19 sites, occupation 5 both signs, order 790
+PASS 19 sites, occupation 6 both signs, order 1331
+PASS 19 sites, occupation 7 both signs, order 1561
+PASS 19 sites, occupation 8 both signs, order 1289
+PASS 19 sites, occupation 9 both signs, order 748
+PASS 19 sites, occupation 10 both signs, order 300
+PASS 19 sites, occupation 11 both signs, order 80
+PASS 19 sites, occupation 12 both signs, order 13
+PASS 19 sites, occupation 13 both signs, order 1
+PASS jump <= 49/225 < 2/9
+PASS compact energy 945688714518007717141608614239183/7465478364340890022690621270890834
+PASS threshold 38017663733/284938600000
+PASS intermediate magnetization interval
