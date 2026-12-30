@@ -2,7 +2,9 @@
 
 **v0.2.0 · Verified on 26 December 2026.** Lean 4.24.0 checked the [10,026-row triangle certificate](evaluations/PairsTriangle.lean), the [600,000-row mobile certificate](evaluations/PairsMobile.lean) and the [downstream physics](records/kernel/full-physics.log). [All 45 jobs passed](https://github.com/DiscreteAlias/kagome-endpoint/actions/runs/51999730461). The [audit summary](records/kernel/audit.txt) describes the change from [v0.1.0](https://github.com/DiscreteAlias/kagome-endpoint/releases/tag/v0.1.0).
 
-**Current research · 28 December 2026.** [The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. The unrestricted question remains open.
+**Current research · 29 December 2026.** The [critical field analysis](research/critical-field/README.md) excludes a direct magnetization drop from $7/9$ to $5/9$ or lower. Whether the one-excess gap stays positive at the lower edge is open.
+
+[The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. The unrestricted question remains open.
 
 How much does it cost to add a fixed number of spin flips to the $7/9$ kagome crystal? This Lean 4.24.0 project constructs trial states for one additional flip and bounds how fast the fixed-excess energy approaches its infinite-plane limit.
 
@@ -61,6 +63,16 @@ The cutoff can favor two nearby excitations because they share a bridge. The [li
 ```sh
 bash research/matched-cutoffs/run.sh
 bash research/matched-cutoffs/four/run.sh
+```
+
+### Mechanism at the lower critical field
+
+The [unrestricted analysis](research/critical-field/README.md) gives $W(1)=\inf_{r\ge1}\varepsilon(r,1)/r$. A strict improvement over one excess would force [isolated bound excitations](research/critical-field/breakup.md) below all breakup channels at some finite charges. A separate [19-spin inequality](research/critical-field/overlap.md) bounds the jump by $49/225$ of saturation. The [intermediate magnetization interval](research/critical-field/window.md) includes $2.867\le h\le 2.873$. These results are outside Lean.
+
+Run the local matrix checks with
+
+```sh
+bash research/critical-field/run.sh
 ```
 
 ## Where to inspect the proof
