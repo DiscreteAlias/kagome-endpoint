@@ -1,0 +1,25 @@
+PASS direct AB enumeration, two columns
+PASS complex path amplitudes, 1..12 steps
+PASS unmarked probability 1/48 and crossing factor 1/36
+PASS neutral, denominator 2 squared coupling > .878 cost < .899
+PASS neutral, denominator 4 squared coupling > .966 cost < 1.080
+PASS charge one, cost < .382, squared coupling > .152, output < 2.11
+PASS bright charge opening, return > .53
+PASS fixed support 2 particles 2 order 78 cost < .339
+PASS fixed support 2 particles 3 order 286 cost < .720
+PASS fixed support 3 particles 3 order 1330 cost < .346
+PASS fixed support 4 particles 4 order 23751 cost < .375
+t 2 upper <= 0.72 lower > 0.722384
+t 3 upper <= 0.721 lower > 0.739911
+t 4 upper <= 0.728 lower > 0.835849
+t 5 upper <= 0.757 lower > 1.078077
+t 6 upper <= 1.067 lower > 1.068244
+t 7 upper <= 1.074 lower > 1.274659
+t 8 upper <= 1.103 lower > 1.358766
+PASS all 2..200, smallest separation > .001 at 6
+PASS unbounded t by positive coefficients
+PASS equal probabilities, signed cost 47/123, positive return > .6085
+PASS operator distance from diagonal > .113 at zero target
+PASS K2 >= .1995 I + .45 C23* C23
+PASS mass past two marks > 4.02% at .1261, > 11.67% in minimizing limit
+PASS squared singleton equation at .1261, P2 >= .425 P1 in the limit
