@@ -6,7 +6,7 @@
 
 [The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. At [five marks](research/matched-cutoffs/five/README.md) a separated trial beats the selected contact trial near zero. The unrestricted question remains open.
 
-[One-excess lower estimates](research/lower-response/README.md) force over 11.67% of the probability above two marks in the minimizing limit. A scalar Schur estimate fails at every mark cutoff and every momentum, even at zero target energy.
+[One-excess matrix bounds](research/matrix-response/README.md) force more than 15.20% of the probability above two marks and more than 1.598% above three in the minimizing limit. The input can have arbitrarily many marks. A [scalar Schur estimate](research/lower-response/README.md) fails at every mark cutoff and every momentum, even at zero target energy.
 
 The [interface estimates](research/interfaces/README.md) give a positive cost per unit length for two classes of charged walls separating crystal colors. A droplet of either geometry with at most perimeter-order excess needs a hopping energy gain proportional to its perimeter across the specified cuts to approach $W$, even with an arbitrary core.
 

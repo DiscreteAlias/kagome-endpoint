@@ -2,7 +2,7 @@
 
 Can a finite calculation through a given number of marked centers be turned into a useful lower bound on the **unrestricted** cost $e_1$? The following results hold at unit exchange in the spin-$1/2$ kagome Heisenberg model. An improved numerical floor on $e_1$ and the sign of $e_1-W$ remain open.
 
-* [Energy versus mark probabilities](opening.md). With no cutoff on the trial, energy at most $0.1261$ forces more than 4.02% of the mass above two marks. For sequences approaching $e_1$ the lower limit exceeds 11.67%. The calculation includes both ways a three-mark word can arise from two different parents.
+* [Energy versus mark probabilities](opening.md). With no cutoff on the trial, energy at most $0.1261$ forces more than 4.02% of the mass above two marks. For sequences approaching $e_1$ the lower limit exceeds 11.67%. The calculation includes both ways a three-mark word can arise from two different parents. A [matrix refinement](../matrix-response/README.md) improves both bounds and also controls the probability above three marks.
 
 * [A scalar Schur price fails at every cutoff](scalar.md). Even with the exact omitted operator, no single number on the last retained grade can pay for all returns while preserving positivity below the cut. This holds already at target zero, separately at each momentum. For instance, at five marks the low side requires a price below 0.757 while the high side requires more than 1.078077.
 * [A separate price for every mask still fails at one mark](scalar.md#even-configuration-dependent-diagonal-prices-fail-at-one-mark). Two vectors with identical mask probabilities force a difference in price above $0.226$ at zero target.
