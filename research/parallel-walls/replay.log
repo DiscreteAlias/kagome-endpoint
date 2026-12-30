@@ -1,0 +1,32 @@
+PASS five triangle sizes, spin labels, reset cuts and shared edges
+PASS negative end trial from 93% through full hopping
+PASS two open patches below -0.035 at full hopping
+Discount and gain in units of 1/12000 5040 12
+PASS patch 18 count 3 orders 216 200 208 192 columns 0
+PASS patch 18 count 4 orders 799 749 763 749 columns 0
+PASS patch 18 count 5 orders 2184 2128 2156 2100 columns 0
+PASS patch 22 count 1 orders 7 5 6 4 columns 0
+PASS patch 22 count 2 orders 67 54 56 54 columns 11
+PASS patch 22 count 3 orders 400 380 390 370 columns 20
+PASS patch 22 count 4 orders 1879 1806 1824 1806 columns 10
+PASS individual endpoints above -0.02
+PASS diagonal blocks, including all private complements
+PASS two signs, joint occupation 3 order 121
+PASS two signs, joint occupation 4 order 561
+PASS two signs, joint occupation 5 order 1060
+PASS two signs, joint occupation 6 order 1020
+PASS two signs, joint occupation 7 order 500
+PASS two signs, joint occupation 8 order 100
+Discount and gain in units of 1/12000 3600 66
+PASS patch 22 count 1 orders 7 5 6 4 columns 0
+PASS patch 22 count 2 orders 67 54 56 54 columns 11
+PASS patch 22 count 3 orders 400 380 390 370 columns 16
+PASS patch 22 count 4 orders 1879 1806 1824 1806 columns 10
+PASS individual endpoints above -0.02
+PASS diagonal blocks, including all private complements
+PASS two signs, joint occupation 3 order 121
+PASS two signs, joint occupation 4 order 473
+PASS two signs, joint occupation 5 order 828
+PASS two signs, joint occupation 6 order 796
+PASS two signs, joint occupation 7 order 420
+PASS two signs, joint occupation 8 order 100
