@@ -103,3 +103,5 @@ $$
 $$
 
 For smaller $D\ge0$ the same last expression with the formula for $b_D$ also works, since $A_D\le27$ from a single two-particle ring and $J b_D\ge J/2$ there. This is a finite lower test. If only a momentum grid of covering radius $\epsilon$ in sup norm is used, subtract another $7344\epsilon$ from the minimum of certified grid lower bounds. Equivalently the finite matrices can be evaluated with an ordinary lattice anchor, where their phases use integer shifts.
+
+A [sharper momentum and box estimate](grid.md) uses the orthogonality of incoming leaves. It gives a grid error below $18/N^2$, replaces the weighted localization constant by 33 with a modified center, and controls the leading fixed-square cost.
