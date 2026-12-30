@@ -1,0 +1,10 @@
+PASS five-mark diagonal after gains and openings 297975 / 1e6
+PASS spectator 1 response < 1 / 1e6
+PASS spectator 2 response < 68 / 1e6
+PASS spectator 3 response < 12069 / 1e6
+PASS spectator 4 response < 53267 / 1e6
+PASS five-mark product debit < 0.024704
+PASS 87 no-external-seam blocks
+PASS mixed path, first contraction and right coefficient -10863309 4332749
+PASS q <= 3/20000 crossing debit < 54464 / 1e6, surplus > 13314 / 1e6
+PASS q <= 39/200 crossing debit < 56675 / 1e6, surplus > 1844 / 1e6
