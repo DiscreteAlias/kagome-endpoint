@@ -8,6 +8,9 @@ bash ../overlap/run.sh quick > "$tmp/exterior"
 python3 -B verify.py > "$tmp/check"
 cmp replay.log "$tmp/check"
 cat "$tmp/check"
+python3 -B fifth.py > "$tmp/fifth"
+cmp fifth.log "$tmp/fifth"
+cat "$tmp/fifth"
 case "${1:-full}" in
     quick) exit 0 ;;
     full) ;;
