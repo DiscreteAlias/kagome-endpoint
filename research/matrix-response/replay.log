@@ -1,0 +1,21 @@
+PASS squared equation, bond direction 0
+PASS squared equation, bond direction 1
+PASS squared equation, bond direction 2
+PASS squared certificate 1261 0 3 .1605
+PASS squared equation, bond direction 0
+PASS squared equation, bond direction 1
+PASS squared equation, bond direction 2
+PASS squared certificate 920 920 4 .1745
+PASS direct star with fourth opening, floor .153 on triples
+triple ((0, 0), (1, 0), (0, 1)) order 5172 ports 768 error units 12058613
+triple ((0, 0), (1, 0), (-1, 1)) order 4098 ports 702 error units 6058383
+triple ((0, 0), (1, 0), (-1, 0)) order 4098 ports 702 error units 5857771
+triple ((0, 0), (1, 0), (8, 0)) order 3195 ports 636 error units 501777
+incident charges x6 [48, 66, 60, 72]
+positive pair block (1, 0)
+positive pair block (2, 0)
+positive pair block (1, 1)
+positive pair block (5, 0)
+PASS K3 >= .1419 (P1+P2) + .15 P3 + .24 C34* C34
+PASS limiting mass >15.20% above two marks and >1.598% above three
+PASS at energy <= .1261 mass >5.02% above two marks and >.415% above three
