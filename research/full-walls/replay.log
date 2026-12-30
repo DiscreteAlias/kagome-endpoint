@@ -1,0 +1,11 @@
+PASS five triangle sizes, spin labels, reset cuts and shared edges
+PASS three open patches below -0.00975, weighted center through 1.185
+PASS patch 2 orders 67 54 56 54 columns 18
+PASS patch 3 orders 400 380 390 370 columns 16
+PASS patch 4 orders 1879 1806 1824 1806 columns 0
+PASS individual patches above -0.005 and all private complements
+PASS both signs at pair count 2 order 18
+PASS both signs at pair count 3 order 358
+PASS both signs at pair count 4 order 1492
+PASS both signs at pair count 5 order 1344
+PASS both signs at pair count 6 order 256
