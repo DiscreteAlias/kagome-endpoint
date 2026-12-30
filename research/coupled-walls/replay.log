@@ -1,0 +1,11 @@
+PASS five triangle sizes, spin labels, reset cuts and shared edges
+PASS patch 18 occupation 3 orders 216 200 208 192
+PASS patch 18 occupation 4 orders 799 749 763 749
+PASS patch 18 occupation 5 orders 2184 2128 2156 2100
+PASS patch 22 occupation 1 orders 7 5 6 4
+PASS patch 22 occupation 2 orders 67 54 56 54
+PASS patch 22 occupation 3 orders 400 380 390 370
+PASS patch 22 occupation 4 orders 1879 1806 1824 1806
+PASS one patch below -0.012 at occupancy 3
+PASS overlap sign -1 rank 8 order 128
+PASS overlap sign 1 rank 8 order 128
