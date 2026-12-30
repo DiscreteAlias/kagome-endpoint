@@ -43,13 +43,14 @@ The argument handles entangled input states. The [coefficient](PROOFS.md#two-sid
 
 ### Stronger one-excess bound (computer-assisted)
 
-Optimizing four amplitudes in the [dressed packet](research/pair-response/README.md) gives $W(1)\le\varepsilon(1,1)<0.12609228080457$. In the field convention $h_{\rm lower}=3-W(1)$ this puts the lower critical field above $2.87390771919543$. Three calculations test binding with different choices of weights and geometry.
+Optimizing four amplitudes in the [dressed packet](research/pair-response/README.md) gives $W(1)\le\varepsilon(1,1)<0.12609228080457$. In the field convention $h_{\rm lower}=3-W(1)$ this puts the lower critical field above $2.87390771919543$. Four calculations test binding with different choices of weights and geometry.
 
 * [Moving midpoint](research/pair-response/README.md) finds attractive local terms. Arbitrary superpositions of the allowed pairs stay at or above the optimized separated energy at every momentum.
 * [Three-mark contact region](research/dressed-contact/README.md) allows the two excitations to exchange charge at short range and keeps the original packet weights. It proves equality with the separated infimum in each momentum fiber with $k_x^2+k_y^2-k_xk_y\le0.45$.
 * [Four-mark contact](research/four-contact/README.md) includes all charge-two words through four marks in three columns and [occupied crossings between the clouds](research/overlap/README.md). The [full returns from occupied crossings](research/open-crossings/README.md) give equality with separation for $k_x^2+k_y^2-k_xk_y\le0.195$ even when either outer column can disappear. The crossing charge rules are still imposed separately. On arbitrary supports with at most four marks in total, a separate bound gives $H^{(2)}_{\le4}\succeq0.2768I$. [Unrestricted minimizing pairs](research/four-contact/fifth.md) must put more than 0.4332% of the probability above four marks in the limit.
+* [Five-mark contact](research/five-contact/README.md) retains physical transitions on a subspace defined by two return maps. On all five-mark contact vectors, it bounds the couplings to occupied crossings at full strength and the other two at reduced strengths. For any positions the exact five-mark block has a lower bound of $0.409I$ plus $0.052$ per reference leaf.
 
-All three calculations use all 2,475,348 terms on each side at large separation. Each restricts how the clouds overlap. Unrestricted binding remains open.
+All four calculations use all 2,475,348 terms on each side at large separation. Each restricts how the clouds overlap. Unrestricted binding remains open.
 
 The [2,475,348-row trial](research/dressed-packets/README.md) gives
 
