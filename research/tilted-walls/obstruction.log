@@ -1,0 +1,6 @@
+PASS physical count 3 negative dimensions at least 3 2 4 2
+PASS physical count 4 negative dimensions at least 4 2 3 3
+PASS physical count 5 negative dimensions at least 2 1 1 1
+PASS reduced count five negative dimensions at least 2 1 1 1
+PASS physical count five negative at 0.104
+PASS reduced count five negative at 0.100
