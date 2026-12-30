@@ -12,6 +12,8 @@ Consider the spin-1/2 nearest-neighbor kagome Heisenberg antiferromagnet at exch
 6. [What a competitive excitation needs](channels.md). Any trial costing at most $0.126405$ per excess must exploit both empty and doubly occupied rings coherently. Occupation confined to a fixed network with at most two allowed directions per center is insufficient. Explicit bounds quantify how much weight must leave such networks.
 7. [Quadratic finite-size error](second_order.md). For fixed positive excess and $\Delta>-1/2$, both the torus bottom and a frozen-bridge box bottom differ from the plane limit by $O(L^{-2})$ in their respective side lengths. This gives a [finite test for a strict single-excess gap](second_order.md#a-finite-test-for-a-strict-gap), with very large constants.
 
+[Strict increase and localization](../strict-addition/README.md) exclude all channels with a hole at a global minimum. In particular the one-excess minimum is spectrally isolated within a minimizing fiber, regardless of whether the remaining gap to the critical field is positive.
+
 The single-excess comparison is a statement about a fixed change in total spin relative to the crystal. Inferring a dynamical response in a particular correlation function would also require matrix elements. A bound pair below two isolated excitations would establish $W<e_1$. Proving that pairs determine the edge would require controlling every higher charge as well.
 
 ## Verification status

@@ -52,11 +52,11 @@ $$
  B_r=\min\left\{e_r+e_0^\circ,\quad e_{r+1},\quad
                     \min_{1\le i<r}(e_i+e_{r-i})\right\}. \tag{2}
 $$
-An empty minimum is infinite. More fragments are included since either copy can itself split. At any specified momentum the breakup threshold is at least $B_r$. In particular $e_2<2e_1$ alone leaves the possibility $e_3=e_2$. A hole and a charge-three excitation could then reach the same global energy.
+An empty minimum is infinite. More fragments are included since either copy can itself split. At any specified momentum the breakup threshold is at least $B_r$. The breakup formula alone would allow $e_3=e_2$. The subsequent [strict addition proof](../strict-addition/README.md) excludes that equality and every other equality between consecutive nonnegative charges. Thus $e_2<2e_1$ suffices for isolation of the minimizing two-excess level.
 
 ## Selecting a stable charge
 
-Take a strict record $r$ of decreasing cost per excess, so $e_i/i>e_r/r$ for all $1\le i<r$. Include $r=1$ as the first record. Take the **last** $p\ge r$ for which $e_p=e_r$. It exists by divergence. Then $p$ is itself a strict record by monotonicity and the choice of $r$. For $0<i<p$,
+Take a strict record $r$ of decreasing cost per excess, so $e_i/i>e_r/r$ for all $1\le i<r$. Include $r=1$ as the first record. Take the **last** $p\ge r$ for which $e_p=e_r$. It exists by divergence. By [strict addition](../strict-addition/README.md) we now know $p=r$. Even using only the earlier non-strict monotonicity, $p$ is itself a strict record by monotonicity and the choice of $r$. For $0<i<p$,
 $$
  e_i+e_{p-i} > i\,e_p/p+(p-i)e_p/p=e_p.
 $$

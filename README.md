@@ -4,6 +4,8 @@
 
 **Current research · 30 December 2026.** The [critical field analysis](research/critical-field/README.md) excludes a direct magnetization drop from $7/9$ to $5/9$ or lower. Whether the one-excess gap stays positive at the lower edge is open.
 
+[Strict particle addition](research/strict-addition/README.md) gives $e_{r+1}>e_r$ for every fixed nonnegative integer $r$ with $\Delta>-1/4$. At the Heisenberg point the one-excess minimum is an isolated eigenvalue in each minimizing momentum fiber. Its [relative diameter cutoff](research/strict-addition/localization.md) gives exponentially convergent lower and upper bounds with very conservative constants.
+
 [The two-excess calculation](research/matched-cutoffs/README.md) gives a strict gap below separation at two and three total marks for every momentum. The [four-mark comparison](research/matched-cutoffs/four/README.md) proves a gap over a region including the off-axis test. At [five marks](research/matched-cutoffs/five/README.md) a separated trial beats the selected contact trial near zero. The unrestricted question remains open.
 
 [One-excess matrix bounds](research/matrix-response/README.md) force more than 15.20% of the probability above two marks and more than 1.598% above three in the minimizing limit. The input can have arbitrarily many marks. A [scalar Schur estimate](research/lower-response/README.md) fails at every mark cutoff and every momentum, even at zero target energy.
